@@ -1,0 +1,142 @@
+[
+  {
+    "slug": "objective-1",
+    "title": "Human Rights Awareness & Education",
+    "description": "Educate citizens about constitutional rights, responsibilities, and legal protections.",
+    "steps": [
+      "Develop human-rights awareness materials in regional languages.",
+      "Organize village, mandal and district awareness meetings.",
+      "Conduct school and college awareness programmes with institutional permission.",
+      "Train community-level human-rights volunteers.",
+      "Conduct monthly awareness campaigns.",
+      "Publish educational information through digital and social media."
+    ],
+    "outcome": "Increased public awareness of human rights."
+  },
+  {
+    "slug": "objective-2",
+    "title": "Access to Justice & Legal Assistance",
+    "description": "Help people understand and access lawful grievance-redressal mechanisms.",
+    "steps": [
+      "Establish district-level public assistance desks.",
+      "Receive grievances through documented channels.",
+      "Categories complaints according to subject and urgency.",
+      "Refer appropriate cases to qualified advocates and District Legal Services Authorities.",
+      "Guide citizens on approaching police, NHRC, SHRC and other competent authorities.",
+      "Maintain confidential follow-up records."
+    ],
+    "outcome": "Improved access to appropriate legal and grievance-support systems."
+  },
+  {
+    "slug": "objective-3",
+    "title": "Protection of Vulnerable Communities",
+    "description": "Support people facing discrimination, exploitation, and social exclusion.",
+    "steps": [
+      "Identify vulnerable communities.",
+      "Conduct field-level needs assessments.",
+      "Establish women and child protection referral networks.",
+      "Connect senior citizens with welfare services.",
+      "Support persons with disabilities in accessing entitlements.",
+      "Facilitate connections to government welfare schemes."
+    ],
+    "outcome": "Better access to protection and welfare services."
+  },
+  {
+    "slug": "objective-4",
+    "title": "Human Rights Research & Documentation",
+    "description": "Develop evidence-based understanding of social and human-rights issues.",
+    "steps": [
+      "Establish a research and documentation department.",
+      "Develop standard grievance-recording formats.",
+      "Conduct community surveys with informed consent.",
+      "Analyse recurring social problems.",
+      "Prepare quarterly research reports.",
+      "Publish an annual Human Rights and Social Justice Report."
+    ],
+    "outcome": "Reliable information for policy recommendations and advocacy."
+  },
+  {
+    "slug": "objective-5",
+    "title": "Prevention of Exploitation & Abuse",
+    "description": "Promote prevention and responsible reporting of human-rights violations.",
+    "steps": [
+      "Conduct awareness programmes against trafficking and child labour.",
+      "Educate workers about workplace rights.",
+      "Promote awareness against domestic violence.",
+      "Establish confidential referral procedures.",
+      "Coordinate with competent government departments.",
+      "Develop emergency escalation and safeguarding protocols."
+    ],
+    "outcome": "Improved prevention awareness and access to protection services."
+  },
+  {
+    "slug": "objective-6",
+    "title": "Social Welfare & Community Development",
+    "description": "Improve the quality of life through community-focused initiatives.",
+    "steps": [
+      "Organise health-awareness camps with qualified healthcare providers.",
+      "Promote education and literacy.",
+      "Conduct skill-development programmes.",
+      "Facilitate employment and livelihood linkages.",
+      "Organise sanitation and environmental programmes.",
+      "Coordinate disaster relief and community assistance."
+    ],
+    "outcome": "Improved community well-being and social inclusion."
+  },
+  {
+    "slug": "objective-7",
+    "title": "Government & Institutional Collaboration",
+    "description": "Build a network of institutional relationships.",
+    "steps": [
+      "Identify relevant government departments.",
+      "Develop institutional partnership proposals.",
+      "Establish connections with legal-services authorities.",
+      "Approach educational and healthcare institutions.",
+      "Develop partnerships with other registered NGOs.",
+      "Conduct joint awareness and welfare programmes."
+    ],
+    "outcome": "Strong institutional partnerships and coordinated social services."
+  },
+  {
+    "slug": "objective-8",
+    "title": "Volunteer & Leadership Development",
+    "description": "Create an accountable national human-rights volunteer network.",
+    "steps": [
+      "Develop volunteer recruitment criteria.",
+      "Verify identities and references appropriately.",
+      "Provide induction and human-rights training.",
+      "Establish state and district coordinators.",
+      "Introduce a code of conduct.",
+      "Evaluate volunteer performance periodically."
+    ],
+    "outcome": "Professionally trained and accountable volunteers."
+  },
+  {
+    "slug": "objective-9",
+    "title": "Public Policy Advocacy",
+    "description": "Promote positive social and legal reforms through lawful engagement.",
+    "steps": [
+      "Identify recurring community-level issues.",
+      "Prepare evidence-based policy briefs.",
+      "Submit representations to competent authorities.",
+      "Participate in lawful public consultations.",
+      "Conduct public awareness campaigns.",
+      "Monitor responses and communicate recommendations."
+    ],
+    "outcome": "Constructive policy engagement and improved public awareness."
+  },
+  {
+    "slug": "objective-10",
+    "title": "Monitoring, Evaluation & Accountability",
+    "description": "Ensure transparency, effectiveness and organisational credibility.",
+    "steps": [
+      "Establish annual programme targets.",
+      "Maintain financial and activity records.",
+      "Monitor project implementation.",
+      "Collect beneficiary feedback.",
+      "Conduct independent financial audits.",
+      "Publish annual performance and impact reports."
+    ],
+    "outcome": "Transparent, measurable and accountable NGO operations."
+  }
+]

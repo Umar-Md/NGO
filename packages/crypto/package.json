@@ -1,0 +1,11 @@
+{
+  "name": "@pv/crypto",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@noble/post-quantum": "0.5.2",
+    "@noble/hashes": "2.0.1",
+    "@noble/curves": "2.0.1"
+  }
+}

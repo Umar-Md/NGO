@@ -1,0 +1,33 @@
+generator client {
+ provider = "prisma-client-js"
+}
+datasource db {
+ provider = "postgresql"
+ url = env("DATABASE_URL")
+}
+model Request {
+ id String @id
+ kind String
+ encrypted Json
+ createdAt DateTime @default(now())
+}
+model Admin {
+ id String @id @default(uuid())
+ email String @unique
+ passwordHash String
+ totpSecret String
+ role String @default("ADMIN")
+}
+model Session {
+ id String @id
+ adminId String
+ expiresAt DateTime
+}
+model Content {
+ id String @id @default(uuid())
+ kind String
+ title String
+ body String
+ published Boolean @default(false)
+ createdAt DateTime @default(now())
+}

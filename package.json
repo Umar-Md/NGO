@@ -1,0 +1,25 @@
+{
+  "name": "pv-hro",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w @pv/web\" \"npm run dev -w @pv/api\"",
+    "build": "npm run build -w @pv/web",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p apps/api && tsc --noEmit -p apps/web",
+    "db:push": "prisma db push --schema apps/api/prisma/schema.prisma",
+    "db:generate": "prisma generate --schema apps/api/prisma/schema.prisma"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "tsx": "^4.19.3",
+    "vitest": "^3.2.0",
+    "concurrently": "^9.1.2",
+    "prisma": "^6.8.0",
+    "@types/node": "^22.0.0",
+    "prettier": "^3.5.0"
+  }
+}
