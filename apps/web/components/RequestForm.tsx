@@ -1,1 +1,99 @@
-"use client";import {useState} from 'react';export function RequestForm({kind}:{kind:string}){const [status,setStatus]=useState('');const [busy,setBusy]=useState(false);return <form className="panel max-w-2xl" onSubmit={async e=>{e.preventDefault();setBusy(true);setStatus('');const f=new FormData(e.currentTarget);try{const res=await fetch('/api/requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...Object.fromEntries(f),kind,consent:f.has('consent'),safeToCall:f.get('safeToCall')==='yes'})});const data=await res.json();setStatus(res.ok?'Reference: '+data.id:'Unable to submit. Check the fields or try later.')}catch{setStatus('Connection unavailable. Try again later.')}finally{setBusy(false)}}}><label className="field">Name (optional)<input name="name" maxLength={100}/></label><label className="field">Phone<input name="phone" type="tel" pattern="[0-9]{10}" required/></label><label className="field">Preferred language<select name="language">{['English','Hindi','Telugu','Urdu'].map(x=><option key={x}>{x}</option>)}</select></label><label className="field">State / district<input name="area" required maxLength={100}/></label><label className="field">Issue or interest<select name="topic">{['Legal guidance','Women and children','Labour','Welfare','Volunteer','Partnership','Other'].map(x=><option key={x}>{x}</option>)}</select></label><label className="field">Brief description (avoid sensitive details)<textarea name="description" maxLength={600} required/></label><label className="field">Is it safe to call?<select name="safeToCall"><option value="no">No</option><option value="yes">Yes</option></select></label><label className="field">Safe time or contact preference<input name="safeTime" maxLength={100}/></label><label className="flex gap-2 items-start"><input type="checkbox" name="consent" required/>I agree that PV-HRO may use this information to respond to my request.</label><button className="btn mt-4" disabled={busy}>{busy?'Submitting…':'Submit request'}</button><p role="status">{status}</p></form>}
+"use client";
+import { useState } from "react";
+export function RequestForm({ kind }: { kind: string }) {
+  const [status, setStatus] = useState("");
+  const [busy, setBusy] = useState(false);
+  return (
+    <form
+      className="panel max-w-2xl"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        setBusy(true);
+        setStatus("");
+        const f = new FormData(e.currentTarget);
+        try {
+          const res = await fetch("/api/requests", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              ...Object.fromEntries(f),
+              kind,
+              consent: f.has("consent"),
+              safeToCall: f.get("safeToCall") === "yes",
+            }),
+          });
+          const data = await res.json();
+          setStatus(
+            res.ok
+              ? "Reference: " + data.id
+              : "Unable to submit. Check the fields or try later.",
+          );
+        } catch {
+          setStatus("Connection unavailable. Try again later.");
+        } finally {
+          setBusy(false);
+        }
+      }}
+    >
+      <label className="field">
+        Name (optional)
+        <input name="name" maxLength={100} />
+      </label>
+      <label className="field">
+        Phone
+        <input name="phone" type="tel" pattern="[0-9]{10}" required />
+      </label>
+      <label className="field">
+        Preferred language
+        <select name="language">
+          {["English", "Hindi", "Telugu", "Urdu"].map((x) => (
+            <option key={x}>{x}</option>
+          ))}
+        </select>
+      </label>
+      <label className="field">
+        State / district
+        <input name="area" required maxLength={100} />
+      </label>
+      <label className="field">
+        Issue or interest
+        <select name="topic">
+          {[
+            "Legal guidance",
+            "Women and children",
+            "Labour",
+            "Welfare",
+            "Volunteer",
+            "Partnership",
+            "Other",
+          ].map((x) => (
+            <option key={x}>{x}</option>
+          ))}
+        </select>
+      </label>
+      <label className="field">
+        Brief description (avoid sensitive details)
+        <textarea name="description" maxLength={600} required />
+      </label>
+      <label className="field">
+        Is it safe to call?
+        <select name="safeToCall">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </select>
+      </label>
+      <label className="field">
+        Safe time or contact preference
+        <input name="safeTime" maxLength={100} />
+      </label>
+      <label className="flex gap-2 items-start">
+        <input type="checkbox" name="consent" required />I agree that PV-HRO may
+        use this information to respond to my request.
+      </label>
+      <button className="btn mt-4" disabled={busy}>
+        {busy ? "Submitting…" : "Submit request"}
+      </button>
+      <p role="status">{status}</p>
+    </form>
+  );
+}
