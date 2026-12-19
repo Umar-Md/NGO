@@ -6,8 +6,21 @@ import { z } from "zod";
 import { db } from "../db";
 import { config } from "../config";
 import { rateLimit } from "express-rate-limit";
+import { decodeKey, open, seal, type Envelope } from "@pv/crypto";
 export const admin = Router();
 const hash = (s: string) => createHash("sha256").update(s).digest("hex");
+const encryptionKeys = (JSON.parse(config.PII_KEYRING) as string[]).map(
+  decodeKey,
+);
+if (!encryptionKeys.length) throw Error("No encryption key");
+const requestStatuses = [
+  "NEW",
+  "TRIAGE",
+  "IN_PROGRESS",
+  "REFERRED",
+  "RESOLVED",
+  "CLOSED",
+] as const;
 const cookie = {
   httpOnly: true,
   secure: config.NODE_ENV === "production",
@@ -70,16 +83,98 @@ admin.use(async (req, res, next) => {
     res.sendStatus(403);
     return;
   }
+  res.locals.adminId = a.id;
   next();
 });
 admin.get("/requests", async (_req, res) => {
   res.json(
     await db.request.findMany({
-      select: { id: true, kind: true, createdAt: true },
+      select: {
+        id: true,
+        kind: true,
+        status: true,
+        assignedTo: true,
+        createdAt: true,
+        updatedAt: true,
+      },
       take: 100,
       orderBy: { createdAt: "desc" },
     }),
   );
+});
+admin.get("/requests/:id", async (req, res) => {
+  const request = await db.request.findUnique({ where: { id: req.params.id } });
+  if (!request) {
+    res.sendStatus(404);
+    return;
+  }
+  const notes = await db.requestNote.findMany({
+    where: { requestId: request.id },
+    orderBy: { createdAt: "asc" },
+  });
+  res.json({
+    id: request.id,
+    kind: request.kind,
+    status: request.status,
+    assignedTo: request.assignedTo,
+    createdAt: request.createdAt,
+    updatedAt: request.updatedAt,
+    details: JSON.parse(
+      open(request.encrypted as Envelope, encryptionKeys, request.id),
+    ),
+    notes: notes.map((note) => ({
+      id: note.id,
+      createdAt: note.createdAt,
+      content: open(
+        note.encrypted as Envelope,
+        encryptionKeys,
+        `request-note:${request.id}`,
+      ),
+    })),
+  });
+});
+admin.patch("/requests/:id", async (req, res) => {
+  const input = z
+    .object({
+      status: z.enum(requestStatuses),
+      assignedTo: z.string().max(100).nullable().optional(),
+      note: z.string().trim().min(1).max(1000).optional(),
+    })
+    .strict()
+    .safeParse(req.body);
+  if (!input.success) {
+    res.status(400).json({ error: "Invalid request update" });
+    return;
+  }
+  const request = await db.request.findUnique({ where: { id: req.params.id } });
+  if (!request) {
+    res.sendStatus(404);
+    return;
+  }
+  await db.$transaction(async (tx) => {
+    await tx.request.update({
+      where: { id: request.id },
+      data: {
+        status: input.data.status,
+        ...(input.data.assignedTo !== undefined
+          ? { assignedTo: input.data.assignedTo || null }
+          : {}),
+      },
+    });
+    if (input.data.note) {
+      await tx.requestNote.create({
+        data: {
+          requestId: request.id,
+          encrypted: seal(
+            input.data.note,
+            encryptionKeys[0],
+            `request-note:${request.id}`,
+          ),
+        },
+      });
+    }
+  });
+  res.sendStatus(204);
 });
 admin.post("/logout", async (req, res) => {
   await db.session.deleteMany({ where: { id: hash(req.cookies.pv_session) } });

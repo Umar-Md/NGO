@@ -6,8 +6,17 @@ datasource db {
  url = env("DATABASE_URL")
 }
 model Request {
- id String @id
- kind String
+ id         String        @id
+ kind       String
+ encrypted  Json
+ status     RequestStatus @default(NEW)
+ assignedTo String?
+ createdAt  DateTime      @default(now())
+ updatedAt  DateTime      @updatedAt
+}
+model RequestNote {
+ id        String   @id @default(uuid())
+ requestId String
  encrypted Json
  createdAt DateTime @default(now())
 }
@@ -30,4 +39,12 @@ model Content {
  body String
  published Boolean @default(false)
  createdAt DateTime @default(now())
+}
+enum RequestStatus {
+ NEW
+ TRIAGE
+ IN_PROGRESS
+ REFERRED
+ RESOLVED
+ CLOSED
 }

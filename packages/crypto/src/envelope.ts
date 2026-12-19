@@ -3,6 +3,7 @@ import { x25519 } from "@noble/curves/ed25519.js";
 import {
   createCipheriv,
   createDecipheriv,
+  createHash,
   hkdfSync,
   randomBytes,
 } from "node:crypto";
@@ -29,10 +30,12 @@ const b = (x: Uint8Array) => Buffer.from(x).toString("base64");
 const d = (x: string) => Buffer.from(x, "base64");
 function derive(pq: Uint8Array, x: Uint8Array, salt: Buffer, aad: string) {
   const material = Buffer.concat([pq, x]);
+  const info = createHash("sha3-256").update(aad).digest();
   try {
-    return Buffer.from(hkdfSync("sha3-256", material, salt, aad, 32));
+    return Buffer.from(hkdfSync("sha3-256", material, salt, info, 32));
   } finally {
     material.fill(0);
+    info.fill(0);
     pq.fill(0);
     x.fill(0);
   }

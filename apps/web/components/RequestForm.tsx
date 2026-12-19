@@ -45,27 +45,37 @@ export function RequestForm({ kind }: { kind: string }) {
       </label>
       <label className="field">
         Preferred language
-        <select name="language">
+        <select name="language" required>
           {["English", "Hindi", "Telugu", "Urdu"].map((x) => (
             <option key={x}>{x}</option>
           ))}
         </select>
       </label>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="field">
+          State
+          <input name="state" required maxLength={100} />
+        </label>
+        <label className="field">
+          District
+          <input name="district" required maxLength={100} />
+        </label>
+      </div>
       <label className="field">
-        State / district
-        <input name="area" required maxLength={100} />
-      </label>
-      <label className="field">
-        Issue or interest
-        <select name="topic">
+        Issue category
+        <select name="topic" required>
           {[
-            "Legal guidance",
-            "Women and children",
-            "Labour",
-            "Welfare",
-            "Volunteer",
-            "Partnership",
-            "Other",
+            "Human rights violations",
+            "Police-related issues",
+            "FIR-related issues",
+            "Women's rights",
+            "Child protection",
+            "Senior citizen issues",
+            "Labour and employment issues",
+            "RTI-related assistance",
+            "Free legal aid",
+            "Government schemes",
+            "Other issues",
           ].map((x) => (
             <option key={x}>{x}</option>
           ))}
@@ -85,6 +95,14 @@ export function RequestForm({ kind }: { kind: string }) {
       <label className="field">
         Safe time or contact preference
         <input name="safeTime" maxLength={100} />
+      </label>
+      <label className="field">
+        Preferred contact method
+        <select name="contactMethod" required>
+          <option>Phone call</option>
+          <option>SMS</option>
+          <option>WhatsApp</option>
+        </select>
       </label>
       <label className="flex gap-2 items-start">
         <input type="checkbox" name="consent" required />I agree that PV-HRO may

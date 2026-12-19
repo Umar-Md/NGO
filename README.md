@@ -30,9 +30,10 @@ Enroll the printed TOTP secret in an authenticator privately. Open http://localh
 
 - Public routes: apps/web/app; ten objectives: content/programs.json; design tokens: globals.css.
 - Forms: RequestForm.tsx, shared schema, API requests route; encrypted persistence implemented in source.
-- Admin: login/TOTP and metadata list only; CRUD, case access, donation management pending.
+- Admin: login/TOTP, protected case detail access, status/assignment updates, and encrypted internal notes. Granular roles, search/filtering, volunteer/partner/donation workflows, and full CMS CRUD remain pending.
 - Crypto: packages/crypto; hybrid encryption/signature primitives and tests; signed sessions, receipts, webhooks, archive signing and browser encryption pending.
 - Donations disabled: gateway, recurring payments, PDF receipts, tax and FCRA checks pending.
-- Missing: approved translations, RTL, MDX, real gallery, impact charts, advanced motion, SEO sitemap/OG/JSON-LD, privacy export/delete, signed audit, passkeys, bot protection, CSP nonce, distributed lockout, upload/AV, TLS hybrid proxy, migrations, seed, Playwright, ESLint and production deployment validation.
+- Missing: approved translations and locale routing, RTL, MDX, verified focus areas and leadership content, real gallery, impact charts, advanced motion, SEO sitemap/OG/JSON-LD, privacy export/delete, signed audit, passkeys, bot protection, CSP nonce, distributed lockout, upload/AV, TLS hybrid proxy, versioned migrations, seed, Playwright, ESLint and production deployment validation.
 - Verify all helplines and content with advocate; obtain consented media and approved policies; confirm membership terms. No fabricated achievements.
 - Run full build, integration tests, accessibility and Lighthouse tests at all requested widths; independent security review before launch.
+- After schema changes, run `npm run db:generate` and apply `npm run db:push` only to the intended development database. Do not use real case data until production security, privacy, and legal approvals are complete.
