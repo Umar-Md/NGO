@@ -1,13 +1,14 @@
-import { RequestForm } from "../../components/RequestForm";
+import { MembershipForm } from "../../components/MembershipForm";
+export const metadata = { title: "Membership | PV-HRO" };
 export default function Page() {
   return (
     <section className="wrap grid gap-6">
-      <h1>Membership enquiry</h1>
-      <p>
-        In immediate danger? <a href="tel:112">Call 112</a>. Guidance is free.
-        Never share OTPs or bank details.
-      </p>
-      <RequestForm kind="membership" />
+      <p className="eyebrow">Belong to something meaningful</p>
+      <h1>
+        A shared voice.
+        <br />A stronger community.
+      </h1>
+      <MembershipForm />
     </section>
   );
 }

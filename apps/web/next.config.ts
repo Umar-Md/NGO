@@ -1,5 +1,8 @@
 import type { NextConfig } from "next";
 const config: NextConfig = {
+  // Keep production builds separate from a running development server.
+  distDir:
+    process.env.NODE_ENV === "development" ? ".next" : ".next-production",
   async rewrites() {
     return [
       {

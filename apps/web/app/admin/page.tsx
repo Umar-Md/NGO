@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AdminNavigation } from "../../components/AdminNavigation";
 
 type RequestStatus =
   "NEW" | "TRIAGE" | "IN_PROGRESS" | "REFERRED" | "RESOLVED" | "CLOSED";
@@ -52,6 +53,7 @@ export default function Admin() {
   return (
     <section className="wrap grid gap-6">
       <h1>Administration</h1>
+      <AdminNavigation />
       <form
         className="panel max-w-md"
         onSubmit={async (event) => {

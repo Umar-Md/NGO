@@ -10,5 +10,8 @@ export const config = z
     PUBLIC_ORIGIN: z.string().url(),
     PASSWORD_PEPPER: z.string().min(32),
     NODE_ENV: z.string().default("development"),
+    RAZORPAY_KEY_ID: z.string().optional(),
+    RAZORPAY_KEY_SECRET: z.string().optional(),
+    RAZORPAY_WEBHOOK_SECRET: z.string().optional(),
   })
   .parse(process.env);

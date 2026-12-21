@@ -7,6 +7,7 @@ import { db } from "../db";
 import { config } from "../config";
 import { rateLimit } from "express-rate-limit";
 import { decodeKey, open, seal, type Envelope } from "@pv/crypto";
+import { decrypt } from "../support";
 export const admin = Router();
 const hash = (s: string) => createHash("sha256").update(s).digest("hex");
 const encryptionKeys = (JSON.parse(config.PII_KEYRING) as string[]).map(
@@ -68,6 +69,7 @@ admin.post(
   },
 );
 admin.use(async (req, res, next) => {
+  res.set("Cache-Control", "no-store");
   const token = req.cookies.pv_session;
   if (typeof token !== "string" || !/^([a-f0-9]{64})$/.test(token)) {
     res.sendStatus(401);
@@ -85,6 +87,45 @@ admin.use(async (req, res, next) => {
   }
   res.locals.adminId = a.id;
   next();
+});
+admin.get("/members", async (_req, res) => {
+  const rows = await db.member.findMany({
+    take: 500,
+    orderBy: { createdAt: "desc" },
+  });
+  res.json(
+    rows.map((m) => ({
+      id: m.id,
+      plan: m.plan,
+      active: m.active,
+      createdAt: m.createdAt,
+      details: decrypt(m.encrypted, m.id),
+    })),
+  );
+});
+admin.get("/contributions/:group", async (req, res) => {
+  const group = req.params.group;
+  if (!["members", "guests", "membership"].includes(group)) {
+    res.sendStatus(404);
+    return;
+  }
+  const rows = await db.contribution.findMany({
+    where:
+      group === "membership"
+        ? { kind: "MEMBERSHIP" }
+        : {
+            kind: "DONATION",
+            memberId: group === "guests" ? null : { not: null },
+          },
+    take: 500,
+    orderBy: { createdAt: "desc" },
+  });
+  res.json(
+    rows.map(({ encrypted, accessHash, ...c }) => ({
+      ...c,
+      details: decrypt(encrypted, c.id),
+    })),
+  );
 });
 admin.get("/requests", async (_req, res) => {
   res.json(

@@ -40,6 +40,40 @@ model Content {
  published Boolean @default(false)
  createdAt DateTime @default(now())
 }
+model Member {
+ id String @id
+ emailHash String @unique
+ passwordHash String
+ encrypted Json
+ plan String
+ active Boolean @default(false)
+ createdAt DateTime @default(now())
+ sessions MemberSession[]
+ contributions Contribution[]
+}
+model MemberSession {
+ id String @id
+ memberId String
+ member Member @relation(fields: [memberId], references: [id], onDelete: Cascade)
+ expiresAt DateTime
+}
+model Contribution {
+ id String @id
+ membershipFor String? @unique
+ kind String
+ memberId String?
+ member Member? @relation(fields: [memberId], references: [id])
+ encrypted Json
+ amount Int
+ status String @default("PENDING")
+ orderId String? @unique
+ paymentId String? @unique
+ accessHash String
+ createdAt DateTime @default(now())
+ paidAt DateTime?
+ @@index([memberId, createdAt])
+ @@index([kind, createdAt])
+}
 enum RequestStatus {
  NEW
  TRIAGE

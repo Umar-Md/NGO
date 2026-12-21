@@ -13,6 +13,8 @@ export function Header() {
     ["Get Help", "/get-help"],
     ["Resources", "/resources"],
     ["Get involved", "/volunteer"],
+    ["Membership", "/membership"],
+    ["My profile", "/profile"],
     ["News", "/stories"],
     ["Contact", "/contact"],
   ];
@@ -41,7 +43,7 @@ export function Header() {
           </Link>
           <nav
             aria-label="Main navigation"
-            className="flex items-center gap-1 rounded-full border border-[#14562B]/10 bg-white p-1.5 shadow-[0_4px_16px_rgba(15,62,32,0.08)] max-md:order-3 max-md:w-full max-md:justify-start max-md:overflow-x-auto max-md:overscroll-x-contain"
+            className="flex min-w-0 items-center gap-1 overflow-x-auto overscroll-x-contain rounded-full border border-[#14562B]/10 bg-white p-1.5 shadow-[0_4px_16px_rgba(15,62,32,0.08)] max-md:order-3 max-md:w-full max-md:justify-start"
           >
             {links.map(([label, href]) => {
               const isActive =
@@ -67,9 +69,9 @@ export function Header() {
           </nav>
           <Link
             className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#14562B] px-4 py-2.5 text-sm font-semibold text-white no-underline transition-colors hover:bg-[#0F3E20] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C9A227] max-[420px]:px-3 max-[420px]:py-2 max-[420px]:text-xs"
-            href="/get-help"
+            href="/#donate"
           >
-            Get free guidance
+            Donate
             <span aria-hidden="true">↗</span>
           </Link>
         </div>

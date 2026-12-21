@@ -30,10 +30,22 @@ Enroll the printed TOTP secret in an authenticator privately. Open http://localh
 
 - Public routes: apps/web/app; ten objectives: content/programs.json; design tokens: globals.css.
 - Forms: RequestForm.tsx, shared schema, API requests route; encrypted persistence implemented in source.
-- Admin: login/TOTP, protected case detail access, status/assignment updates, and encrypted internal notes. Granular roles, search/filtering, volunteer/partner/donation workflows, and full CMS CRUD remain pending.
+- Admin: login/TOTP, protected case detail access, status/assignment updates, encrypted internal notes, and separate member, membership contribution, member donation and guest donor pages with search. Granular roles, volunteer/partner workflows and full CMS CRUD remain pending.
 - Crypto: packages/crypto; hybrid encryption/signature primitives and tests; signed sessions, receipts, webhooks, archive signing and browser encryption pending.
-- Donations disabled: gateway, recurring payments, PDF receipts, tax and FCRA checks pending.
+- Membership registration, member login, digital cards and certificates, guest/member donations, Razorpay checkout, captured-payment verification and printable/downloadable receipts are implemented. Payments stay disabled until gateway keys are configured. Recurring payments, tax and FCRA checks remain pending.
 - Missing: approved translations and locale routing, RTL, MDX, verified focus areas and leadership content, real gallery, impact charts, advanced motion, SEO sitemap/OG/JSON-LD, privacy export/delete, signed audit, passkeys, bot protection, CSP nonce, distributed lockout, upload/AV, TLS hybrid proxy, versioned migrations, seed, Playwright, ESLint and production deployment validation.
 - Verify all helplines and content with advocate; obtain consented media and approved policies; confirm membership terms. No fabricated achievements.
 - Run full build, integration tests, accessibility and Lighthouse tests at all requested widths; independent security review before launch.
 - After schema changes, run `npm run db:generate` and apply `npm run db:push` only to the intended development database. Do not use real case data until production security, privacy, and legal approvals are complete.
+
+## Membership and Razorpay setup
+
+Apply the updated Prisma schema to your development database (`npm run db:generate`, then `npm run db:push`). Registration creates a private member profile and a downloadable card; membership activates and the certificate unlocks only after captured payment. District Community Membership is Rs. 2,000 and State Impact Membership is Rs. 5,000. These are single membership contributions, with no automatic renewal or invented expiry period.
+
+Set server-only `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` and `RAZORPAY_WEBHOOK_SECRET` in `.env`. Start with Razorpay test keys. Enable automatic payment capture in Razorpay. Configure a public HTTPS webhook at `/api/payments/webhook`, subscribe to `payment.captured`, and use the same webhook secret. Only this signed webhook bypasses the browser Origin check. Secret keys never enter client code. Checkout signature verification is followed by a server API check of payment ID, order, amount, currency and captured status. The webhook is idempotent; receipt checks and profile refresh also reconcile missed callbacks.
+
+Production builds and `next start` use `.next-production`; the development server uses `.next` so both can run without overwriting each other's output.
+
+Donate on the landing page (`/#donate`) or `/donate` without an account. Logged-in member donations are associated using the server session. Full name, Indian mobile number, email, occupation and consent are required; a donor message is optional. Guest receipt access is retained in session storage for the current browser tab, so guests should download their receipt before closing it. Receipts and profile documents download as standalone SVG files; receipts also support Print / Save as PDF. Receipts from test keys are marked TEST. They make no tax exemption claim.
+
+Admin pages: `/admin/members`, `/admin/membership-contributions`, `/admin/member-donations`, `/admin/guest-donors`. Sign in at `/admin` first. Lists show the most recent 500 records and distinguish pending contributions from captured payments. Contact details and donor messages are encrypted at rest. Member sessions use a separate HTTP-only cookie. Gateway live testing, refunds/disputes and automatic revocation, account recovery and email verification are not implemented; complete those operational requirements before public launch.
