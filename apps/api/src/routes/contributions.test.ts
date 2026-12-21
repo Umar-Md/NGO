@@ -14,6 +14,8 @@ const mock = vi.hoisted(() => ({
   signature: vi.fn(),
   decrypt: vi.fn(),
   reconcile: vi.fn(),
+  requestCreate: vi.fn(),
+  encrypt: vi.fn(),
 }));
 vi.mock("../config", () => ({
   config: {
@@ -33,13 +35,14 @@ vi.mock("../db", () => ({
     },
     memberSession: { findUnique: mock.session },
     member: { findUniqueOrThrow: mock.member },
+    request: { create: mock.requestCreate },
   },
 }));
 vi.mock("../support", () => ({
   hash: (s: string) => `hash:${s}`,
   emailHash: vi.fn(),
   token: () => "a".repeat(64),
-  encrypt: () => ({ protected: true }),
+  encrypt: mock.encrypt,
   decrypt: mock.decrypt,
   razorpay: mock.razorpay,
   settlePayment: mock.settle,
@@ -47,6 +50,7 @@ vi.mock("../support", () => ({
   reconcileOrder: mock.reconcile,
 }));
 import { contributions } from "./contributions";
+import { members } from "./members";
 let server: Server, origin: string;
 const id = "2cbf8056-4030-48e1-96b0-e0e9ef92bb26",
   accessToken = "a".repeat(64);
@@ -63,6 +67,7 @@ beforeAll(async () => {
   const app = express();
   app.use(express.json(), cookieParser());
   app.use("/contributions", contributions);
+  app.use("/members", members);
   server = app.listen(0, "127.0.0.1");
   await new Promise<void>((resolve) => server.once("listening", resolve));
   origin = `http://127.0.0.1:${(server.address() as { port: number }).port}/contributions`;
@@ -73,6 +78,7 @@ afterAll(() => {
 });
 beforeEach(() => {
   vi.resetAllMocks();
+  mock.encrypt.mockReturnValue({ protected: true });
   mock.razorpay.mockResolvedValue({ id: "order_example" });
   mock.create.mockResolvedValue({});
   mock.update.mockResolvedValue({});
@@ -88,6 +94,69 @@ beforeEach(() => {
   });
   mock.decrypt.mockReturnValue({ fullName: "Test Donor" });
   mock.reconcile.mockResolvedValue(false);
+});
+test("member red alerts require a session and use the server's member contact details", async () => {
+  const alert = {
+    subject: "Welfare concern",
+    description: "Please review a concern about member welfare",
+    urgency: "URGENT",
+    safeToCall: false,
+    consent: true,
+  };
+  const url = origin.replace("/contributions", "/members/alerts");
+  const headers = { "Content-Type": "application/json" };
+  expect(
+    (await fetch(url, { method: "POST", headers, body: JSON.stringify(alert) }))
+      .status,
+  ).toBe(401);
+  expect(mock.requestCreate).not.toHaveBeenCalled();
+  mock.decrypt.mockReturnValue({
+    fullName: "Registered Member",
+    phone: "9876543210",
+    email: "member@example.invalid",
+    state: "Telangana",
+    district: "Hyderabad",
+  });
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { ...headers, Cookie: `pv_member=${accessToken}` },
+    body: JSON.stringify(alert),
+  });
+  expect(response.status).toBe(201);
+  expect(mock.encrypt).toHaveBeenCalledWith(
+    expect.objectContaining({
+      memberId: "member",
+      phone: "9876543210",
+      urgency: "URGENT",
+    }),
+    expect.any(String),
+  );
+  expect(mock.requestCreate.mock.calls[0][0].data).toMatchObject({
+    kind: "member-alert",
+    encrypted: { protected: true },
+  });
+});
+test("member red alerts reject forged account identifiers", async () => {
+  const response = await fetch(
+    origin.replace("/contributions", "/members/alerts"),
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: `pv_member=${accessToken}`,
+      },
+      body: JSON.stringify({
+        subject: "Welfare concern",
+        description: "Please review this concern",
+        urgency: "URGENT",
+        safeToCall: false,
+        consent: true,
+        memberId: "victim",
+      }),
+    },
+  );
+  expect(response.status).toBe(400);
+  expect(mock.requestCreate).not.toHaveBeenCalled();
 });
 async function post(path: string, body: unknown, signedIn = false) {
   return fetch(origin + path, {

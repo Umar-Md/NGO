@@ -2,6 +2,7 @@ import Link from "next/link";
 import { DonationForm } from "../components/DonationForm";
 import { ProgramCards } from "../components/ProgramCards";
 import { HeroSlider } from "../components/HeroSlider";
+import { SectionLinks } from "../components/SectionLinks";
 import { helplines, mission, steps, vision } from "../content/site";
 
 export default function Home() {
@@ -135,6 +136,33 @@ export default function Home() {
           </div>
           <ProgramCards />
         </div>
+      </section>
+      <section
+        id="organisation-guide"
+        className="wrap grid gap-6"
+        aria-labelledby="organisation-guide-heading"
+      >
+        <p className="eyebrow">Explore People's Voice</p>
+        <h2 id="organisation-guide-heading">
+          Understand our work. Find your next step.
+        </h2>
+        <p>
+          Explore our mission, guidance services, membership, development
+          framework and published organisational information.
+        </p>
+        <SectionLinks
+          links={[
+            ["About our organisation", "/about"],
+            ["Helpline & redressal", "/helpline"],
+            ["Member red alert", "/member-alert"],
+            ["Find a representative", "/members"],
+            ["SDG focus", "/sdgs"],
+            ["Leadership & governance", "/team"],
+            ["Activities & campaigns", "/activities"],
+            ["Media room", "/media"],
+            ["Report a case study", "/case-study"],
+          ]}
+        />
       </section>
       <section
         id="donate"

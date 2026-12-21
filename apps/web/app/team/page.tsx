@@ -1,9 +1,67 @@
 export const metadata = { title: "Leadership and governance" };
+import { leadershipGroups } from "../../content/organization";
+import { PublishedContent } from "../../components/PublishedContent";
+import Link from "next/link";
 export default function Page() {
   return (
     <article className="wrap grid gap-6 min-h-[45vh]">
       <h1>Leadership and governance</h1>
-      <p>[APPROVED LEADERSHIP NAMES AND BIOS]</p>
+      <p>
+        The organisational framework covers strategic leadership, expert
+        guidance and territorial coordination. Named appointments and delegated
+        responsibilities are published when approved.
+      </p>
+      <div className="grid gap-4 md:grid-cols-3">
+        {leadershipGroups.map((group) => (
+          <section className="panel" key={group.title}>
+            <h3>{group.title}</h3>
+            <ul className="mt-4 grid gap-2">
+              {group.roles.map((role) => (
+                <li className="border-t border-[#14562B]/10 pt-2" key={role}>
+                  {role}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+      <h2>Published leadership & advisory profiles</h2>
+      <PublishedContent
+        kind="leadership"
+        directory
+        empty="Leadership and advisory profiles will appear here after their details and publication permissions are approved."
+      />
+      <h2>Governance and operational structure</h2>
+      <p>
+        Guidance requests follow a documented receive, register, review,
+        counsel, refer, follow-up and close process. Administrative roles do not
+        create statutory enforcement powers.
+      </p>
+      <PublishedContent
+        kind="policy"
+        tag="governance"
+        empty="Approved governance documents have not yet been published."
+      />
+      <h2>Powers, duties and delegation</h2>
+      <PublishedContent
+        kind="policy"
+        tag="leadership-duties"
+        empty="Approved role descriptions and delegated duties will be published here. The website does not assign powers to any office holder."
+      />
+      <h2>Suspension and termination policy</h2>
+      <PublishedContent
+        kind="policy"
+        tag="suspension"
+        empty="The organisation's approved suspension and termination policy has not yet been published. Contact PV-HRO for policy enquiries."
+      />
+      <div className="flex flex-wrap gap-3">
+        <Link className="btn" href="/members">
+          Find a representative
+        </Link>
+        <Link className="amount-choice" href="/membership/policy">
+          Membership authentication
+        </Link>
+      </div>
     </article>
   );
 }

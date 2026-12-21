@@ -57,6 +57,17 @@ export default function Profile() {
     <section className="wrap grid gap-7">
       <p className="eyebrow">Your place in our community</p>
       <h1>Member profile</h1>
+      <nav className="flex flex-wrap gap-3" aria-label="Member services">
+        <Link className="amount-choice" href="/member-alert">
+          Member red alert
+        </Link>
+        <Link className="amount-choice" href="/membership/policy">
+          Membership authentication &amp; policies
+        </Link>
+        <Link className="amount-choice" href="/members">
+          Public representative directory
+        </Link>
+      </nav>
       <p role="status">{message}</p>
       {!member ? (
         <form

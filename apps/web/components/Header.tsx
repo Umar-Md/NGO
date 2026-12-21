@@ -15,7 +15,7 @@ export function Header() {
     ["Get involved", "/volunteer"],
     ["Membership", "/membership"],
     ["My profile", "/profile"],
-    ["News", "/stories"],
+    ["Media room", "/media"],
     ["Contact", "/contact"],
   ];
 

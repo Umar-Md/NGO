@@ -8,7 +8,7 @@ import { randomUUID } from "node:crypto";
 import argon2 from "argon2";
 import { rateLimit } from "express-rate-limit";
 import { z } from "zod";
-import { memberSchema } from "@pv/shared";
+import { memberSchema, memberAlertSchema } from "@pv/shared";
 import { db } from "../db";
 import { config } from "../config";
 import {
@@ -63,12 +63,10 @@ members.post(
   async (req, res) => {
     const p = memberSchema.safeParse(req.body);
     if (!p.success) {
-      res
-        .status(400)
-        .json({
-          error:
-            "Please check all registration fields. Passwords need at least 12 characters.",
-        });
+      res.status(400).json({
+        error:
+          "Please check all registration fields. Passwords need at least 12 characters.",
+      });
       return;
     }
     const { password, plan, ...details } = p.data;
@@ -86,12 +84,10 @@ members.post(
       });
     } catch (error) {
       if ((error as { code?: string }).code === "P2002") {
-        res
-          .status(409)
-          .json({
-            error:
-              "Unable to register this email. If you already have an account, please sign in.",
-          });
+        res.status(409).json({
+          error:
+            "Unable to register this email. If you already have an account, please sign in.",
+        });
         return;
       }
       throw error;
@@ -133,6 +129,41 @@ members.post(
   },
 );
 members.use(requireMember);
+members.post(
+  "/alerts",
+  rateLimit({ windowMs: 3600000, limit: 10 }),
+  async (req, res) => {
+    const p = memberAlertSchema.safeParse(req.body);
+    if (!p.success) {
+      res.status(400).json({ error: "Check your alert details and consent." });
+      return;
+    }
+    const member = await db.member.findUniqueOrThrow({
+      where: { id: res.locals.memberId },
+    });
+    const contact = decrypt(member.encrypted, member.id);
+    const id = randomUUID();
+    await db.request.create({
+      data: {
+        id,
+        kind: "member-alert",
+        encrypted: encrypt(
+          {
+            ...p.data,
+            memberId: member.id,
+            name: contact.fullName,
+            phone: contact.phone,
+            email: contact.email,
+            state: contact.state,
+            district: contact.district,
+          },
+          id,
+        ),
+      },
+    });
+    res.status(201).json({ id });
+  },
+);
 members.get("/me", async (_req, res) => {
   const pending = await db.contribution.findUnique({
     where: { membershipFor: res.locals.memberId },

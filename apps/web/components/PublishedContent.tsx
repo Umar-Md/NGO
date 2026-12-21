@@ -1,0 +1,213 @@
+"use client";
+import { useEffect, useState } from "react";
+import { type ContentPage, type contentKinds } from "@pv/shared";
+type Kind = (typeof contentKinds)[number];
+export function PublishedContent({
+  kind,
+  empty,
+  directory = false,
+  tag,
+}: {
+  kind: Kind;
+  empty: string;
+  directory?: boolean;
+  tag?: string;
+}) {
+  const [data, setData] = useState<ContentPage | null>(null),
+    [error, setError] = useState(""),
+    [loading, setLoading] = useState(true);
+  const [filters, setFilters] = useState({
+      search: "",
+      country: "",
+      state: "",
+    }),
+    [page, setPage] = useState(1);
+  useEffect(() => {
+    const controller = new AbortController();
+    const timer = window.setTimeout(async () => {
+      setLoading(true);
+      setError("");
+      const query = new URLSearchParams({
+        kind,
+        page: String(page),
+        ...filters,
+        ...(tag ? { tag } : {}),
+      });
+      try {
+        const response = await fetch(`/api/content?${query}`, {
+          cache: "no-store",
+          signal: controller.signal,
+        });
+        if (!response.ok)
+          throw new Error(
+            "Published information could not be loaded. Please try again later or contact us.",
+          );
+        const result: ContentPage = await response.json();
+        if (!controller.signal.aborted) setData(result);
+      } catch (e) {
+        if (!controller.signal.aborted) {
+          setData(null);
+          setError((e as Error).message);
+        }
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    }, 250);
+    return () => {
+      controller.abort();
+      window.clearTimeout(timer);
+    };
+  }, [kind, page, filters, tag]);
+  return (
+    <div className="grid gap-5">
+      <form
+        className={`grid gap-4 ${directory ? "sm:grid-cols-3" : ""}`}
+        onSubmit={(e) => e.preventDefault()}
+      >
+        <label className="field !m-0">
+          {directory
+            ? "Find by name, role, reference or place"
+            : "Search published information"}
+          <input
+            type="search"
+            value={filters.search}
+            maxLength={100}
+            onChange={(e) => {
+              setPage(1);
+              setFilters({ ...filters, search: e.target.value });
+            }}
+          />
+        </label>
+        {directory && (
+          <>
+            <label className="field !m-0">
+              Country
+              <input
+                value={filters.country}
+                placeholder="e.g. India"
+                maxLength={80}
+                onChange={(e) => {
+                  setPage(1);
+                  setFilters({ ...filters, country: e.target.value });
+                }}
+              />
+            </label>
+            <label className="field !m-0">
+              State / region
+              <input
+                value={filters.state}
+                placeholder="e.g. Telangana"
+                maxLength={100}
+                onChange={(e) => {
+                  setPage(1);
+                  setFilters({ ...filters, state: e.target.value });
+                }}
+              />
+            </label>
+          </>
+        )}
+      </form>
+      {loading ? (
+        <p role="status">Loading published information...</p>
+      ) : error ? (
+        <p role="status" className="panel">
+          {error}
+        </p>
+      ) : !data?.items.length ? (
+        <p className="panel">
+          {filters.search || filters.country || filters.state
+            ? "No published entries match your search."
+            : empty}
+        </p>
+      ) : (
+        <>
+          <p className="text-sm text-[#647168]">
+            {data.total} published {data.total === 1 ? "entry" : "entries"}
+          </p>
+          <div className="grid items-start gap-5 md:grid-cols-2">
+            {data.items.map((entry) => (
+              <article className="panel grid gap-3" key={entry.id}>
+                {entry.details.imageUrl && (
+                  <img
+                    src={entry.details.imageUrl}
+                    alt={entry.title}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    className="aspect-[3/2] w-full rounded-xl object-cover"
+                  />
+                )}
+                {entry.details.role && (
+                  <p className="eyebrow">{entry.details.role}</p>
+                )}
+                <h3>{entry.title}</h3>
+                {entry.details.date && (
+                  <p className="text-sm">
+                    <time dateTime={entry.details.date}>
+                      {entry.details.date}
+                    </time>
+                  </p>
+                )}
+                {(entry.details.country ||
+                  entry.details.state ||
+                  entry.details.district) && (
+                  <p className="text-sm">
+                    {[
+                      entry.details.district,
+                      entry.details.state,
+                      entry.details.country,
+                    ]
+                      .filter(Boolean)
+                      .join(", ")}
+                  </p>
+                )}
+                {entry.details.memberReference && (
+                  <p className="break-all font-mono text-xs">
+                    Reference: {entry.details.memberReference}
+                  </p>
+                )}
+                {entry.details.summary && (
+                  <p className="font-semibold">{entry.details.summary}</p>
+                )}
+                <p className="whitespace-pre-line break-words">
+                  {entry.details.body}
+                </p>
+                {entry.details.linkUrl && (
+                  <a
+                    className="font-semibold underline"
+                    href={entry.details.linkUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {["publication", "book", "archive"].includes(kind)
+                      ? "Open resource / download"
+                      : "More information"}
+                  </a>
+                )}
+              </article>
+            ))}
+          </div>
+          <div className="flex items-center gap-4">
+            <button
+              className="btn"
+              disabled={page <= 1}
+              onClick={() => setPage((p) => p - 1)}
+            >
+              Previous
+            </button>
+            <span>
+              Page {page} of{" "}
+              {Math.max(1, Math.ceil(data.total / data.pageSize))}
+            </span>
+            <button
+              className="btn"
+              disabled={page * data.pageSize >= data.total}
+              onClick={() => setPage((p) => p + 1)}
+            >
+              Next
+            </button>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}

@@ -1,9 +1,12 @@
+import { ContentLanding } from "../../components/ContentLanding";
 export const metadata = { title: "Events" };
 export default function Page() {
   return (
-    <article className="wrap grid gap-6 min-h-[45vh]">
-      <h1>Events</h1>
-      <p>[APPROVED UPCOMING EVENTS]</p>
-    </article>
+    <ContentLanding
+      title="Events & campaigns"
+      intro="Browse published campaigns, awareness meetings and events. Check the date and contact the organisation for current arrangements before attending."
+      kind="event"
+      empty="No confirmed events have been published at present."
+    />
   );
 }

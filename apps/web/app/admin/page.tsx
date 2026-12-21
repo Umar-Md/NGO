@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AdminNavigation } from "../../components/AdminNavigation";
+import { requestKinds } from "@pv/shared";
 
 type RequestStatus =
   "NEW" | "TRIAGE" | "IN_PROGRESS" | "REFERRED" | "RESOLVED" | "CLOSED";
@@ -32,9 +33,12 @@ export default function Admin() {
   const [selected, setSelected] = useState<RequestDetails | null>(null);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [kind, setKind] = useState("");
 
-  async function loadRequests() {
-    const response = await fetch("/api/admin/requests");
+  async function loadRequests(selectedKind = kind) {
+    const response = await fetch(
+      `/api/admin/requests${selectedKind ? `?kind=${encodeURIComponent(selectedKind)}` : ""}`,
+    );
     if (!response.ok) throw new Error("Unable to load requests");
     setRows(await response.json());
   }
@@ -125,6 +129,34 @@ export default function Admin() {
       </button>
 
       <div className="overflow-auto">
+        <label className="field max-w-md">
+          Request type
+          <select
+            value={kind}
+            onChange={async (event) => {
+              const selectedKind = event.target.value;
+              setKind(selectedKind);
+              setSelected(null);
+              try {
+                await loadRequests(selectedKind);
+                setMessage("");
+              } catch {
+                setMessage("Sign in to load requests, or try again.");
+              }
+            }}
+          >
+            <option value="">All requests</option>
+            {[...requestKinds, "member-alert"].map((value) => (
+              <option key={value} value={value}>
+                {value === "member-alert"
+                  ? "Member red alerts"
+                  : value === "case-study"
+                    ? "Case-study reports"
+                    : value}
+              </option>
+            ))}
+          </select>
+        </label>
         <table className="w-full text-left">
           <thead>
             <tr>

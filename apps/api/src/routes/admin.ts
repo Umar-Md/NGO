@@ -8,6 +8,8 @@ import { config } from "../config";
 import { rateLimit } from "express-rate-limit";
 import { decodeKey, open, seal, type Envelope } from "@pv/crypto";
 import { decrypt } from "../support";
+import { adminContent } from "./content";
+import { requestKinds } from "@pv/shared";
 export const admin = Router();
 const hash = (s: string) => createHash("sha256").update(s).digest("hex");
 const encryptionKeys = (JSON.parse(config.PII_KEYRING) as string[]).map(
@@ -88,6 +90,7 @@ admin.use(async (req, res, next) => {
   res.locals.adminId = a.id;
   next();
 });
+admin.use("/content", adminContent);
 admin.get("/members", async (_req, res) => {
   const rows = await db.member.findMany({
     take: 500,
@@ -127,9 +130,19 @@ admin.get("/contributions/:group", async (req, res) => {
     })),
   );
 });
-admin.get("/requests", async (_req, res) => {
+admin.get("/requests", async (req, res) => {
+  const kind = req.query.kind;
+  if (
+    kind &&
+    (typeof kind !== "string" ||
+      ![...requestKinds, "member-alert"].some((allowed) => allowed === kind))
+  ) {
+    res.status(400).json({ error: "Invalid request type." });
+    return;
+  }
   res.json(
     await db.request.findMany({
+      where: typeof kind === "string" ? { kind } : {},
       select: {
         id: true,
         kind: true,

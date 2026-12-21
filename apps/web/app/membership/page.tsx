@@ -1,4 +1,5 @@
 import { MembershipForm } from "../../components/MembershipForm";
+import Link from "next/link";
 export const metadata = { title: "Membership | PV-HRO" };
 export default function Page() {
   return (
@@ -9,6 +10,13 @@ export default function Page() {
         <br />A stronger community.
       </h1>
       <MembershipForm />
+      <p>
+        Understand your card, payment confirmation and membership conduct:{" "}
+        <Link className="underline" href="/membership/policy">
+          Membership authentication &amp; policies
+        </Link>
+        .
+      </p>
     </section>
   );
 }

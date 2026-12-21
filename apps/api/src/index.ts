@@ -9,6 +9,7 @@ import { requests } from "./routes/requests";
 import { admin } from "./routes/admin";
 import { members } from "./routes/members";
 import { contributions } from "./routes/contributions";
+import { content } from "./routes/content";
 import { settlePayment, validSignature } from "./support";
 const app = express();
 app.disable("x-powered-by");
@@ -51,7 +52,7 @@ app.post(
     res.sendStatus(200);
   },
 );
-app.use(express.json({ limit: "16kb" }));
+app.use(express.json({ limit: "64kb" }));
 app.use(cookieParser());
 app.use((req, res, next) => {
   if (
@@ -68,6 +69,7 @@ app.use("/api/requests", requests);
 app.use("/api/admin", admin);
 app.use("/api/members", members);
 app.use("/api/contributions", contributions);
+app.use("/api/content", content);
 app.use(
   (
     err: unknown,

@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { requestTopics } from "@pv/shared";
 export function RequestForm({ kind }: { kind: string }) {
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
@@ -35,6 +36,12 @@ export function RequestForm({ kind }: { kind: string }) {
         }
       }}
     >
+      {kind === "case-study" && (
+        <label className="field">
+          Case-study title
+          <input name="studyTitle" required minLength={3} maxLength={150} />
+        </label>
+      )}
       <label className="field">
         Name (optional)
         <input name="name" maxLength={100} />
@@ -64,23 +71,29 @@ export function RequestForm({ kind }: { kind: string }) {
       <label className="field">
         Issue category
         <select name="topic" required>
-          {[
-            "Human rights violations",
-            "Police-related issues",
-            "FIR-related issues",
-            "Women's rights",
-            "Child protection",
-            "Senior citizen issues",
-            "Labour and employment issues",
-            "RTI-related assistance",
-            "Free legal aid",
-            "Government schemes",
-            "Other issues",
-          ].map((x) => (
+          {requestTopics.map((x) => (
             <option key={x}>{x}</option>
           ))}
         </select>
       </label>
+      {kind === "case-study" && (
+        <>
+          {[
+            ["observations", "Observations and social impact", true],
+            ["actionTaken", "Action already taken (optional)", false],
+            ["recommendations", "Recommendations and support requested", true],
+          ].map(([name, label, required]) => (
+            <label className="field" key={String(name)}>
+              {String(label)}
+              <textarea
+                name={String(name)}
+                required={Boolean(required)}
+                maxLength={1000}
+              />
+            </label>
+          ))}
+        </>
+      )}
       <label className="field">
         Brief description (avoid sensitive details)
         <textarea name="description" maxLength={600} required />

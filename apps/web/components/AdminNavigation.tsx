@@ -2,6 +2,9 @@ import Link from "next/link";
 export function AdminNavigation() {
   return (
     <nav className="flex flex-wrap gap-3" aria-label="Administration">
+      <Link className="amount-choice" href="/admin/content">
+        Website publishing
+      </Link>
       <Link className="amount-choice" href="/admin">
         Requests / Sign in
       </Link>

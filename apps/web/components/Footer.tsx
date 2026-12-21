@@ -13,7 +13,10 @@ export function Footer() {
             pending).
           </p>
         </div>
-        <nav aria-label="Footer navigation" className="grid content-start gap-3 sm:grid-cols-2">
+        <nav
+          aria-label="Footer navigation"
+          className="grid content-start gap-3 sm:grid-cols-2"
+        >
           {[
             ["Get help", "get-help"],
             ["Our work", "programs"],
@@ -25,6 +28,18 @@ export function Footer() {
             ["Privacy", "privacy"],
             ["Terms", "terms"],
             ["Contact", "contact"],
+            ["About PV-HRO", "about"],
+            ["Helpline & redressal", "helpline"],
+            ["Member red alert", "member-alert"],
+            ["Find a representative", "members"],
+            ["SDG focus", "sdgs"],
+            ["Leadership & governance", "team"],
+            ["Media room", "media"],
+            ["Activities & campaigns", "activities"],
+            ["Report a case study", "case-study"],
+            ["Our partners", "partners"],
+            ["Downloads", "resources/downloads"],
+            ["Membership policies", "membership/policy"],
           ].map(([label, path]) => (
             <Link
               className="w-fit text-sm text-white/80 no-underline transition hover:text-[#E2C45B]"
