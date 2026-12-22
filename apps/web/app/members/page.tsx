@@ -4,7 +4,9 @@ export const metadata = { title: "Find a public representative" };
 export default function Page() {
   return (
     <section className="wrap grid gap-6">
-      <p className="eyebrow">Find a member</p>
+      <p className="eyebrow flex! items-center! gap-2.5! tracking-[0.15em]! [&::before]:[content:'']! [&::before]:w-5! [&::before]:h-0.5! [&::before]:shrink-0! [&::before]:[background:var(--orange)]!">
+        Find a member
+      </p>
       <h1>Our public representatives</h1>
       <p>
         Search approved public profiles by name, role, member reference, country

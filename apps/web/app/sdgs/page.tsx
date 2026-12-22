@@ -4,7 +4,9 @@ export const metadata = { title: "Sustainable Development Goals" };
 export default function Page() {
   return (
     <article className="wrap grid gap-7">
-      <p className="eyebrow">Social development & shared responsibility</p>
+      <p className="eyebrow flex! items-center! gap-2.5! tracking-[0.15em]! [&::before]:[content:'']! [&::before]:w-5! [&::before]:h-0.5! [&::before]:shrink-0! [&::before]:[background:var(--orange)]!">
+        Social development & shared responsibility
+      </p>
       <h1>
         17 goals.
         <br />A shared future.
@@ -25,8 +27,13 @@ export default function Page() {
       </p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {sdgGoals.map(([name, focus], index) => (
-          <article key={name} className="panel grid gap-3">
-            <p className="eyebrow">Goal {index + 1}</p>
+          <article
+            key={name}
+            className="panel grid gap-3 rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!"
+          >
+            <p className="eyebrow flex! items-center! gap-2.5! tracking-[0.15em]! [&::before]:[content:'']! [&::before]:w-5! [&::before]:h-0.5! [&::before]:shrink-0! [&::before]:[background:var(--orange)]!">
+              Goal {index + 1}
+            </p>
             <h3>{name}</h3>
             <p>{focus}</p>
             <a
@@ -49,10 +56,16 @@ export default function Page() {
         .
       </p>
       <div className="flex flex-wrap gap-3">
-        <Link href="/donate" className="btn">
+        <Link
+          href="/donate"
+          className="btn rounded-[8px]! [background:var(--orange-dark)]! shadow-[0_6px_0_#1b285010]! gap-4! [&:hover:not(:disabled)]:[background:var(--navy-dark)]! [&:hover:not(:disabled)]:shadow-[0_10px_24px_#1b285026]!"
+        >
           Support community welfare
         </Link>
-        <Link href="/partner" className="amount-choice">
+        <Link
+          href="/partner"
+          className="amount-choice rounded-[7px]! [&.selected]:[background:var(--navy)]! [&.selected]:border-[var(--navy)]!"
+        >
           Explore a partnership
         </Link>
       </div>

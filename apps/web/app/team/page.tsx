@@ -13,11 +13,14 @@ export default function Page() {
       </p>
       <div className="grid gap-4 md:grid-cols-3">
         {leadershipGroups.map((group) => (
-          <section className="panel" key={group.title}>
+          <section
+            className="panel rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!"
+            key={group.title}
+          >
             <h3>{group.title}</h3>
             <ul className="mt-4 grid gap-2">
               {group.roles.map((role) => (
-                <li className="border-t border-[#14562B]/10 pt-2" key={role}>
+                <li className="border-t border-[#273866]/10 pt-2" key={role}>
                   {role}
                 </li>
               ))}
@@ -55,10 +58,16 @@ export default function Page() {
         empty="The organisation's approved suspension and termination policy has not yet been published. Contact PV-HRO for policy enquiries."
       />
       <div className="flex flex-wrap gap-3">
-        <Link className="btn" href="/members">
+        <Link
+          className="btn rounded-[8px]! [background:var(--orange-dark)]! shadow-[0_6px_0_#1b285010]! gap-4! [&:hover:not(:disabled)]:[background:var(--navy-dark)]! [&:hover:not(:disabled)]:shadow-[0_10px_24px_#1b285026]!"
+          href="/members"
+        >
           Find a representative
         </Link>
-        <Link className="amount-choice" href="/membership/policy">
+        <Link
+          className="amount-choice rounded-[7px]! [&.selected]:[background:var(--navy)]! [&.selected]:border-[var(--navy)]!"
+          href="/membership/policy"
+        >
           Membership authentication
         </Link>
       </div>

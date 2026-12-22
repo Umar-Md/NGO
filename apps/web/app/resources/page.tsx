@@ -25,7 +25,7 @@ export default function Page() {
       <div className="grid gap-4 sm:grid-cols-2">
         {resourceLinks.map(([title, description, url]) => (
           <a
-            className="panel no-underline"
+            className="panel no-underline rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!"
             href={url}
             key={url}
             target="_blank"

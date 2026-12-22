@@ -59,7 +59,7 @@ export default function Admin() {
       <h1>Administration</h1>
       <AdminNavigation />
       <form
-        className="panel max-w-md"
+        className="panel max-w-md rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!"
         onSubmit={async (event) => {
           event.preventDefault();
           setBusy(true);
@@ -102,14 +102,17 @@ export default function Admin() {
           Authenticator code
           <input name="otp" inputMode="numeric" pattern="[0-9]{6}" required />
         </label>
-        <button className="btn" disabled={busy}>
+        <button
+          className="btn rounded-[8px]! [background:var(--orange-dark)]! shadow-[0_6px_0_#1b285010]! gap-4! [&:hover:not(:disabled)]:[background:var(--navy-dark)]! [&:hover:not(:disabled)]:shadow-[0_10px_24px_#1b285026]!"
+          disabled={busy}
+        >
           {busy ? "Signing in…" : "Sign in"}
         </button>
       </form>
 
       <p role="status">{message}</p>
       <button
-        className="btn w-fit"
+        className="btn w-fit rounded-[8px]! [background:var(--orange-dark)]! shadow-[0_6px_0_#1b285010]! gap-4! [&:hover:not(:disabled)]:[background:var(--navy-dark)]! [&:hover:not(:disabled)]:shadow-[0_10px_24px_#1b285026]!"
         onClick={async () => {
           try {
             await fetch("/api/admin/logout", {
@@ -191,7 +194,10 @@ export default function Admin() {
       </div>
 
       {selected && (
-        <section className="panel grid gap-4" aria-labelledby="request-heading">
+        <section
+          className="panel grid gap-4 rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!"
+          aria-labelledby="request-heading"
+        >
           <h2 id="request-heading">Request {selected.id}</h2>
           <dl className="grid gap-3 sm:grid-cols-2">
             {Object.entries(selected.details).map(([field, value]) => (
@@ -274,7 +280,10 @@ export default function Admin() {
                 <p>No internal notes yet.</p>
               )}
             </div>
-            <button className="btn w-fit" disabled={busy}>
+            <button
+              className="btn w-fit rounded-[8px]! [background:var(--orange-dark)]! shadow-[0_6px_0_#1b285010]! gap-4! [&:hover:not(:disabled)]:[background:var(--navy-dark)]! [&:hover:not(:disabled)]:shadow-[0_10px_24px_#1b285026]!"
+              disabled={busy}
+            >
               {busy ? "Saving…" : "Save request"}
             </button>
           </form>

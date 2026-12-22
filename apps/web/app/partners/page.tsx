@@ -4,7 +4,9 @@ export const metadata = { title: "Our partners" };
 export default function Page() {
   return (
     <section className="wrap grid gap-6">
-      <p className="eyebrow">Institutional collaboration</p>
+      <p className="eyebrow flex! items-center! gap-2.5! tracking-[0.15em]! [&::before]:[content:'']! [&::before]:w-5! [&::before]:h-0.5! [&::before]:shrink-0! [&::before]:[background:var(--orange)]!">
+        Institutional collaboration
+      </p>
       <h1>Our partners</h1>
       <p>
         Explore partnerships that have been approved for public listing. Links
@@ -15,7 +17,10 @@ export default function Page() {
         kind="partner"
         empty="No approved institutional partnerships have been published yet."
       />
-      <Link className="btn w-fit" href="/partner">
+      <Link
+        className="btn w-fit rounded-[8px]! [background:var(--orange-dark)]! shadow-[0_6px_0_#1b285010]! gap-4! [&:hover:not(:disabled)]:[background:var(--navy-dark)]! [&:hover:not(:disabled)]:shadow-[0_10px_24px_#1b285026]!"
+        href="/partner"
+      >
         Propose a partnership
       </Link>
     </section>

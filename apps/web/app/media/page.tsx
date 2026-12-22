@@ -4,7 +4,9 @@ export const metadata = { title: "Media room" };
 export default function Page() {
   return (
     <section className="wrap grid gap-7">
-      <p className="eyebrow">Information, stories & organisational updates</p>
+      <p className="eyebrow flex! items-center! gap-2.5! tracking-[0.15em]! [&::before]:[content:'']! [&::before]:w-5! [&::before]:h-0.5! [&::before]:shrink-0! [&::before]:[background:var(--orange)]!">
+        Information, stories & organisational updates
+      </p>
       <h1>Media room</h1>
       <p>
         Find approved announcements, press releases, publications, archived

@@ -6,9 +6,11 @@ export const metadata = { title: "Membership authentication & conduct" };
 export default function Page() {
   return (
     <article className="wrap grid gap-7">
-      <p className="eyebrow">Membership information</p>
+      <p className="eyebrow flex! items-center! gap-2.5! tracking-[0.15em]! [&::before]:[content:'']! [&::before]:w-5! [&::before]:h-0.5! [&::before]:shrink-0! [&::before]:[background:var(--orange)]!">
+        Membership information
+      </p>
       <h1>Membership authentication &amp; conduct</h1>
-      <section className="panel grid gap-4">
+      <section className="panel grid gap-4 rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!">
         <h2>How registration works</h2>
         <ol className="list-decimal space-y-3 pl-5">
           <li>
@@ -36,7 +38,7 @@ export default function Page() {
           </li>
         </ol>
       </section>
-      <section className="panel grid gap-3">
+      <section className="panel grid gap-3 rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!">
         <h2>Understanding your card</h2>
         <p>
           A card identifies an organisational membership. It is not
@@ -78,7 +80,10 @@ export default function Page() {
         </Link>
         .
       </p>
-      <Link className="btn w-fit" href="/membership">
+      <Link
+        className="btn w-fit rounded-[8px]! [background:var(--orange-dark)]! shadow-[0_6px_0_#1b285010]! gap-4! [&:hover:not(:disabled)]:[background:var(--navy-dark)]! [&:hover:not(:disabled)]:shadow-[0_10px_24px_#1b285026]!"
+        href="/membership"
+      >
         Choose your membership
       </Link>
     </article>

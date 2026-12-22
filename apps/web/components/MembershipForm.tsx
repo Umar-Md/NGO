@@ -24,7 +24,7 @@ export function MembershipForm() {
           ).map((key) => (
             <label
               key={key}
-              className={`plan-card ${plan === key ? "selected" : ""}`}
+              className={`plan-card ${plan === key ? "selected" : ""} rounded-[12px]! [&.selected]:bg-[#eef0f7]!`}
             >
               <input
                 type="radio"
@@ -34,7 +34,7 @@ export function MembershipForm() {
                 onChange={() => setPlan(key)}
               />
               <span>
-                <span className="eyebrow">
+                <span className="eyebrow flex! items-center! gap-2.5! tracking-[0.15em]! [&::before]:[content:'']! [&::before]:w-5! [&::before]:h-0.5! [&::before]:shrink-0! [&::before]:[background:var(--orange)]!">
                   {key === "DISTRICT"
                     ? "Rooted in your community"
                     : "A wider circle of impact"}
@@ -66,7 +66,7 @@ export function MembershipForm() {
         </Link>
       </div>
       <form
-        className="panel"
+        className="panel rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!"
         onSubmit={async (event) => {
           event.preventDefault();
           setBusy(true);
@@ -176,7 +176,10 @@ export function MembershipForm() {
         <p role="status" className="mt-4">
           {message}
         </p>
-        <button className="btn mt-4 w-full" disabled={busy}>
+        <button
+          className="btn mt-4 w-full rounded-[8px]! [background:var(--orange-dark)]! shadow-[0_6px_0_#1b285010]! gap-4! [&:hover:not(:disabled)]:[background:var(--navy-dark)]! [&:hover:not(:disabled)]:shadow-[0_10px_24px_#1b285026]!"
+          disabled={busy}
+        >
           {busy ? "Creating your membership…" : "Register & get your card"}
         </button>
         <p className="mt-3 text-center text-xs">

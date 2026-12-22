@@ -48,7 +48,9 @@ export function ContentManager() {
   };
   return (
     <section className="wrap grid gap-6">
-      <p className="eyebrow">Administration</p>
+      <p className="eyebrow flex! items-center! gap-2.5! tracking-[0.15em]! [&::before]:[content:'']! [&::before]:w-5! [&::before]:h-0.5! [&::before]:shrink-0! [&::before]:[background:var(--orange)]!">
+        Administration
+      </p>
       <h1>Publish website content</h1>
       <AdminNavigation />
       <p>
@@ -83,11 +85,11 @@ export function ContentManager() {
         </select>
       </label>
       <div className="grid items-start gap-7 lg:grid-cols-[0.8fr_1.2fr]">
-        <div className="panel grid gap-3">
+        <div className="panel grid gap-3 rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!">
           <h3>{contentLabels[kind]}</h3>
           <button
             type="button"
-            className="btn w-fit"
+            className="btn w-fit rounded-[8px]! [background:var(--orange-dark)]! shadow-[0_6px_0_#1b285010]! gap-4! [&:hover:not(:disabled)]:[background:var(--navy-dark)]! [&:hover:not(:disabled)]:shadow-[0_10px_24px_#1b285026]!"
             disabled={busy}
             onClick={() => {
               setEditing(null);
@@ -100,7 +102,7 @@ export function ContentManager() {
             <button
               type="button"
               key={entry.id}
-              className="rounded-xl border border-[#14562B]/15 p-3 text-left"
+              className="rounded-xl border border-[#273866]/15 p-3 text-left"
               disabled={busy}
               onClick={() => {
                 setEditing(entry);
@@ -136,7 +138,7 @@ export function ContentManager() {
         </div>
         <form
           key={`${current.id}-${kind}`}
-          className="panel"
+          className="panel rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!"
           onSubmit={async (e) => {
             e.preventDefault();
             setBusy(true);
@@ -290,7 +292,10 @@ export function ContentManager() {
             />
             <span>Published on the website</span>
           </label>
-          <button className="btn" disabled={busy}>
+          <button
+            className="btn rounded-[8px]! [background:var(--orange-dark)]! shadow-[0_6px_0_#1b285010]! gap-4! [&:hover:not(:disabled)]:[background:var(--navy-dark)]! [&:hover:not(:disabled)]:shadow-[0_10px_24px_#1b285026]!"
+            disabled={busy}
+          >
             {busy ? "Saving..." : "Save entry"}
           </button>
         </form>

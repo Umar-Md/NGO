@@ -55,23 +55,34 @@ export default function Profile() {
     );
   return (
     <section className="wrap grid gap-7">
-      <p className="eyebrow">Your place in our community</p>
+      <p className="eyebrow flex! items-center! gap-2.5! tracking-[0.15em]! [&::before]:[content:'']! [&::before]:w-5! [&::before]:h-0.5! [&::before]:shrink-0! [&::before]:[background:var(--orange)]!">
+        Your place in our community
+      </p>
       <h1>Member profile</h1>
       <nav className="flex flex-wrap gap-3" aria-label="Member services">
-        <Link className="amount-choice" href="/member-alert">
+        <Link
+          className="amount-choice rounded-[7px]! [&.selected]:[background:var(--navy)]! [&.selected]:border-[var(--navy)]!"
+          href="/member-alert"
+        >
           Member red alert
         </Link>
-        <Link className="amount-choice" href="/membership/policy">
+        <Link
+          className="amount-choice rounded-[7px]! [&.selected]:[background:var(--navy)]! [&.selected]:border-[var(--navy)]!"
+          href="/membership/policy"
+        >
           Membership authentication &amp; policies
         </Link>
-        <Link className="amount-choice" href="/members">
+        <Link
+          className="amount-choice rounded-[7px]! [&.selected]:[background:var(--navy)]! [&.selected]:border-[var(--navy)]!"
+          href="/members"
+        >
           Public representative directory
         </Link>
       </nav>
       <p role="status">{message}</p>
       {!member ? (
         <form
-          className="panel max-w-lg"
+          className="panel max-w-lg rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!"
           onSubmit={async (e) => {
             e.preventDefault();
             setBusy(true);
@@ -103,7 +114,10 @@ export default function Profile() {
               required
             />
           </label>
-          <button className="btn" disabled={busy}>
+          <button
+            className="btn rounded-[8px]! [background:var(--orange-dark)]! shadow-[0_6px_0_#1b285010]! gap-4! [&:hover:not(:disabled)]:[background:var(--navy-dark)]! [&:hover:not(:disabled)]:shadow-[0_10px_24px_#1b285026]!"
+            disabled={busy}
+          >
             {busy ? "Signing in…" : "Sign in"}
           </button>
           <p className="mt-4">
@@ -124,7 +138,7 @@ export default function Profile() {
               </p>
             </div>
             <button
-              className="btn"
+              className="btn rounded-[8px]! [background:var(--orange-dark)]! shadow-[0_6px_0_#1b285010]! gap-4! [&:hover:not(:disabled)]:[background:var(--navy-dark)]! [&:hover:not(:disabled)]:shadow-[0_10px_24px_#1b285026]!"
               disabled={busy}
               onClick={async () => {
                 try {
@@ -141,7 +155,7 @@ export default function Profile() {
             </button>
           </div>
           {!member.active && (
-            <div className="panel grid gap-4">
+            <div className="panel grid gap-4 rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!">
               <h3>Bring your membership to life</h3>
               <p>
                 Your registration is complete. Activate your{" "}
@@ -151,7 +165,7 @@ export default function Profile() {
               </p>
               <div className="flex flex-wrap gap-3">
                 <button
-                  className="btn"
+                  className="btn rounded-[8px]! [background:var(--orange-dark)]! shadow-[0_6px_0_#1b285010]! gap-4! [&:hover:not(:disabled)]:[background:var(--navy-dark)]! [&:hover:not(:disabled)]:shadow-[0_10px_24px_#1b285026]!"
                   disabled={busy}
                   onClick={async () => {
                     setBusy(true);
@@ -176,7 +190,7 @@ export default function Profile() {
                   Complete membership contribution
                 </button>
                 <button
-                  className="btn"
+                  className="btn rounded-[8px]! [background:var(--orange-dark)]! shadow-[0_6px_0_#1b285010]! gap-4! [&:hover:not(:disabled)]:[background:var(--navy-dark)]! [&:hover:not(:disabled)]:shadow-[0_10px_24px_#1b285026]!"
                   disabled={busy}
                   onClick={async () => {
                     setBusy(true);
@@ -228,7 +242,7 @@ export default function Profile() {
                 </div>
               </article>
               <button
-                className="btn w-fit"
+                className="btn w-fit rounded-[8px]! [background:var(--orange-dark)]! shadow-[0_6px_0_#1b285010]! gap-4! [&:hover:not(:disabled)]:[background:var(--navy-dark)]! [&:hover:not(:disabled)]:shadow-[0_10px_24px_#1b285026]!"
                 onClick={() =>
                   downloadSvg(
                     `membership-card-${member.id}`,
@@ -254,14 +268,14 @@ export default function Profile() {
             </div>
             <div className="grid gap-4">
               <article className="membership-certificate">
-                <p className="eyebrow">
+                <p className="eyebrow flex! items-center! gap-2.5! tracking-[0.15em]! [&::before]:[content:'']! [&::before]:w-5! [&::before]:h-0.5! [&::before]:shrink-0! [&::before]:[background:var(--orange)]!">
                   People&apos;s Voice Human Rights Organization
                 </p>
                 <h3 className="mt-5">Certificate of Membership</h3>
                 {member.active ? (
                   <>
                     <p className="mt-5 text-sm">This is to acknowledge</p>
-                    <p className="my-5 break-words font-serif text-3xl text-[#14562B]">
+                    <p className="my-5 break-words font-serif text-3xl text-[#273866]">
                       {member.details.fullName}
                     </p>
                     <p>as a member of our community through</p>
@@ -287,7 +301,7 @@ export default function Profile() {
                 )}
               </article>
               <button
-                className="btn w-fit"
+                className="btn w-fit rounded-[8px]! [background:var(--orange-dark)]! shadow-[0_6px_0_#1b285010]! gap-4! [&:hover:not(:disabled)]:[background:var(--navy-dark)]! [&:hover:not(:disabled)]:shadow-[0_10px_24px_#1b285026]!"
                 disabled={!member.active}
                 onClick={() =>
                   downloadSvg(
@@ -311,7 +325,7 @@ export default function Profile() {
               </button>
             </div>
           </div>
-          <div className="panel">
+          <div className="panel rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!">
             <div className="flex flex-wrap justify-between gap-3">
               <h3>Your contributions</h3>
               <Link className="underline" href="/donate">

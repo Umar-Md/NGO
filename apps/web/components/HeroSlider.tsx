@@ -124,7 +124,7 @@ export function HeroSlider() {
     <MotionConfig reducedMotion="user">
       <section
         ref={region}
-        className="mission-hero"
+        className="mission-hero [--hero-ink:#fffdf9]! [--hero-red:#ff8b59]! h-180! min-h-180! [background:var(--navy-dark)]! text-[#fffdf9]! [&::before]:[content:'']! [&::before]:absolute! [&::before]:-z-3! [&::before]:w-150! [&::before]:h-150! [&::before]:right-[-220px]! [&::before]:top-[-250px]! [&::before]:[border:1px_solid_#de511c70]! [&::before]:rounded-[50%]! [&::before]:shadow-[0_0_0_85px_#de511c09,_0_0_0_170px_#de511c06]! max-[768px]:h-235! max-[768px]:min-h-235!"
         role="region"
         aria-roledescription="carousel"
         aria-label="People's Voice: dignity, education and community"
@@ -163,15 +163,18 @@ export function HeroSlider() {
           touchStart.current = null;
         }}
       >
-        <div className="mission-hero-grid" aria-hidden="true" />
+        <div
+          className="mission-hero-grid [background-image:linear-gradient(#ffffff06_1px,_transparent_1px),_linear-gradient(90deg,_#ffffff06_1px,_transparent_1px)]! [background-size:80px_80px]! [mask-image:linear-gradient(90deg,_#000,_transparent_80%)]!"
+          aria-hidden="true"
+        />
         <motion.div
-          className="mission-hero-photographs"
+          className="mission-hero-photographs [inset:58px_5%_116px_60%]! overflow-hidden! rounded-[220px_220px_16px_16px]! [background:var(--navy)]! shadow-[16px_16px_0_#de511c,_0_0_0_1px_#ffffff25]! min-[1600px]:right-[max(5%,_calc((100vw_-_1280px)_/_2))]! max-[1051px]:left-[62%]! max-[1051px]:right-[4%]! max-[768px]:[inset:420px_38px_143px]! max-[768px]:rounded-[160px_160px_10px_10px]! max-[768px]:shadow-[10px_10px_0_var(--orange)]!"
           style={{ x, y }}
           aria-hidden="true"
         >
           {slides.map((item, index) => (
             <motion.div
-              className="mission-hero-photo"
+              className="mission-hero-photo [&_img]:[filter:saturate(0.8)_contrast(1.04)]!"
               key={item.image}
               initial={false}
               animate={{
@@ -194,9 +197,12 @@ export function HeroSlider() {
             </motion.div>
           ))}
         </motion.div>
-        <div className="mission-hero-wash" aria-hidden="true" />
+        <div
+          className="mission-hero-wash [inset:58px_5%_116px_60%]! rounded-[220px_220px_16px_16px]! [background:linear-gradient(0deg,_#111a3a80,_transparent_60%)]! min-[1600px]:right-[max(5%,_calc((100vw_-_1280px)_/_2))]! max-[1051px]:left-[62%]! max-[1051px]:right-[4%]! max-[768px]:[inset:420px_38px_143px]! max-[768px]:rounded-[160px_160px_10px_10px]!"
+          aria-hidden="true"
+        />
         <svg
-          className="mission-hero-orbits"
+          className="mission-hero-orbits text-[#ffb99d]! opacity-[0.3]!"
           viewBox="0 0 1440 740"
           preserveAspectRatio="none"
           fill="none"
@@ -237,19 +243,19 @@ export function HeroSlider() {
           />
         </svg>
         <div
-          className="mission-hero-star mission-hero-star-left"
+          className="mission-hero-star mission-hero-star-left text-[#ff8b59]! text-[40px]! top-[auto]! left-[55%]! bottom-39.5!"
           aria-hidden="true"
         >
           &#10022;
         </div>
         <div
-          className="mission-hero-star mission-hero-star-right"
+          className="mission-hero-star mission-hero-star-right text-[#ff8b59]! text-[40px]! top-[auto]! right-[3%]! top-9!"
           aria-hidden="true"
         >
           &#10022;
         </div>
         <div
-          className="mission-hero-side mission-hero-side-left"
+          className="mission-hero-side mission-hero-side-left hidden!"
           aria-hidden="true"
         >
           <span className="mission-hero-side-dot" />
@@ -262,7 +268,7 @@ export function HeroSlider() {
           </span>
         </div>
         <div
-          className="mission-hero-side mission-hero-side-right"
+          className="mission-hero-side mission-hero-side-right top-[275px]! right-[1.2%]! border-0! p-0! [writing-mode:vertical-rl]! text-[8px]! text-[#c3cbde]! max-[1051px]:hidden!"
           aria-hidden="true"
         >
           DIGNITY
@@ -272,14 +278,14 @@ export function HeroSlider() {
           JUSTICE
         </div>
 
-        <div className="mission-hero-content">
-          <p className="mission-hero-kicker">
+        <div className="mission-hero-content w-[56%]! m-0! p-[92px_0_0_max(5vw,_calc((100vw_-_1280px)_/_2_+_24px))]! text-left! min-[1600px]:pl-[calc((100vw_-_1280px)_/_2)]! max-[1051px]:w-[59%]! max-[1051px]:pl-8! max-[768px]:w-full! max-[768px]:p-[40px_24px_0]! max-[381px]:px-5!">
+          <p className="mission-hero-kicker justify-start! max-w-117.5! text-[9px]! text-[#d5dcec]! tracking-[0.15em]! mb-8! [&_>_i]:w-7! [&_>_i]:[background:var(--orange)]! [&_>_i]:h-0.5! [&_>_i:last-child]:hidden! max-[768px]:text-[8px]! max-[768px]:tracking-[0.07em]! max-[768px]:mb-6! max-[768px]:gap-[9px]! max-[768px]:[&_>_i]:w-4.5!">
             <i aria-hidden="true" />
             People&apos;s Voice Human Rights Organization
             <i aria-hidden="true" />
           </p>
           <div
-            className="mission-hero-message"
+            className="mission-hero-message min-h-[203px]! max-[768px]:min-h-25!"
             aria-live={rotating ? "off" : "polite"}
             aria-atomic="true"
           >
@@ -294,7 +300,7 @@ export function HeroSlider() {
                 exit={{ opacity: 0, y: reduced ? 0 : -14 }}
                 transition={{ duration: reduced ? 0 : 0.45, ease }}
               >
-                <h1 className="mission-hero-title">
+                <h1 className="mission-hero-title text-[clamp(60px,_6.1vw,_96px)]! leading-[1.01]! font-[600]! tracking-[-0.065em]! [&_em]:[font-family:Georgia,_serif]! [&_em]:font-[400]! [&_em]:italic! max-[1051px]:text-[65px]! max-[768px]:text-[clamp(43px,_10.8vw,_79px)]! max-[768px]:leading-[1]! max-[381px]:text-[10.5vw]!">
                   <span>{slide.line}</span>
                   <span>
                     {slide.lead}
@@ -304,46 +310,52 @@ export function HeroSlider() {
               </motion.div>
             </AnimatePresence>
           </div>
-          <p className="mission-hero-description">
+          <p className="mission-hero-description w-[min(430px,_90%)]! m-[26px_0_0]! text-[#c3cbde]! text-[14px]! min-h-22.5! [&_strong]:text-[#fffdf9]! [&_strong]:font-[500]! [&_strong]:mb-[7px]! max-[1051px]:max-w-90! max-[768px]:w-full! max-[768px]:max-w-112.5! max-[768px]:p-0! max-[768px]:text-[12px]! max-[768px]:mt-4.5! max-[768px]:min-h-22!">
             <strong>We are an independent human rights NGO in India.</strong>
             We offer free guidance on rights violations, support with
             complaints, and referrals to appropriate authorities.
           </p>
-          <div className="mission-hero-actions">
-            <Link href={slide.href} className="mission-hero-primary">
+          <div className="mission-hero-actions justify-start! gap-6.5! mt-7! max-[1051px]:gap-4! max-[768px]:mt-[15px]! max-[768px]:gap-4.5!">
+            <Link
+              href={slide.href}
+              className="mission-hero-primary [background:var(--orange-dark)]! [border:1px_solid_#f18d62]! rounded-[7px]! p-[16px_22px]! text-[13px]! [&:hover]:bg-[#94300d]! max-[768px]:p-[12px_15px]! max-[768px]:text-[11px]!"
+            >
               {slide.action}
               <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
-            <Link href={slide.secondaryHref} className="mission-hero-secondary">
+            <Link
+              href={slide.secondaryHref}
+              className="mission-hero-secondary text-[12px]! [border-bottom:1px_solid_#ffffff50]! max-[768px]:text-[11px]!"
+            >
               {slide.secondary}
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
         </div>
 
-        <div className="mission-hero-image-label">
+        <div className="mission-hero-image-label left-[auto]! right-[7%]! bottom-[143px]! max-w-[32%]! bg-[#1b2850d9]! border-[#ffffff40]! rounded-[5px]! p-[10px_14px]! max-[768px]:right-12.5! max-[768px]:bottom-[163px]! max-[768px]:max-w-[calc(100%_-_100px)]! max-[768px]:p-[8px_10px]! max-[768px]:[&_>_p]:text-[7px]!">
           <span />
           <p>{slide.focus}</p>
         </div>
         <a
-          className="mission-hero-scroll"
+          className="mission-hero-scroll left-[54%]! bottom-29! bg-transparent! text-[#fffdf9]! border-[#ffffff40]! max-[768px]:hidden!"
           href="#home-helplines"
           aria-label="Explore community support below"
         >
           <ArrowDown size={18} aria-hidden="true" />
         </a>
-        <div className="mission-hero-footer">
-          <div className="mission-hero-signature">
-            <span className="mission-hero-live-dot" />
+        <div className="mission-hero-footer left-[5%]! right-[5%]! min-h-19! border-[#ffffff26]! max-[768px]:left-6! max-[768px]:right-6! max-[768px]:bottom-2.5! max-[768px]:min-h-26.5! max-[381px]:left-4! max-[381px]:right-4!">
+          <div className="mission-hero-signature max-[768px]:max-w-23.5! max-[381px]:text-[7px]! max-[381px]:max-w-[75px]!">
+            <span className="mission-hero-live-dot bg-[#ff8b59]! shadow-[0_0_0_4px_#de511c20]!" />
             <span>
               PEOPLE'S VOICE{" "}
-              <span className="mission-hero-signature-detail">
+              <span className="mission-hero-signature-detail text-[#c3cbde]!">
                 / HUMAN RIGHTS FOR ALL
               </span>
             </span>
           </div>
           <div
-            className="mission-hero-controls"
+            className="mission-hero-controls max-[768px]:gap-0!"
             role="group"
             aria-label="Hero slideshow controls"
             onKeyDown={(event) => {
@@ -355,7 +367,7 @@ export function HeroSlider() {
           >
             <button
               type="button"
-              className="mission-hero-arrow"
+              className="mission-hero-arrow border-[#ffffff35]! [&:hover]:bg-[#ffffff15]! max-[768px]:w-7.5! max-[768px]:h-8!"
               aria-label="Previous slide"
               onClick={() => select(active - 1)}
             >
@@ -364,7 +376,7 @@ export function HeroSlider() {
             {slides.map((item, index) => (
               <button
                 key={item.label}
-                className="mission-hero-slide-choice"
+                className="mission-hero-slide-choice text-[#c3cbde]! [&[aria-current='true']]:text-[#ffb99d]! max-[768px]:w-6.5!"
                 type="button"
                 aria-label={`Show slide ${index + 1}: ${item.label}`}
                 aria-current={active === index ? "true" : undefined}
@@ -382,7 +394,7 @@ export function HeroSlider() {
             ))}
             <button
               type="button"
-              className="mission-hero-arrow"
+              className="mission-hero-arrow border-[#ffffff35]! [&:hover]:bg-[#ffffff15]! max-[768px]:w-7.5! max-[768px]:h-8!"
               aria-label="Next slide"
               onClick={() => select(active + 1)}
             >
@@ -390,7 +402,7 @@ export function HeroSlider() {
             </button>
             <button
               type="button"
-              className="mission-hero-arrow mission-hero-pause"
+              className="mission-hero-arrow mission-hero-pause border-[#ffffff35]! [&:hover]:bg-[#ffffff15]! max-[768px]:w-7.5! max-[768px]:h-8! max-[768px]:w-[23px]!"
               aria-label={
                 playing
                   ? "Pause automatic slideshow"
@@ -412,7 +424,7 @@ export function HeroSlider() {
             href={slide.source}
             target="_blank"
             rel="noreferrer"
-            className="mission-hero-credit"
+            className="mission-hero-credit text-[#c3cbde]! max-[768px]:text-[7px]!"
           >
             Illustrative photo: {slide.credit} / Pexels
             <ArrowUpRight size={11} aria-hidden="true" />

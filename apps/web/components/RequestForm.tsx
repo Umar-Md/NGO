@@ -6,7 +6,7 @@ export function RequestForm({ kind }: { kind: string }) {
   const [busy, setBusy] = useState(false);
   return (
     <form
-      className="panel max-w-2xl"
+      className="panel max-w-2xl rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!"
       onSubmit={async (e) => {
         e.preventDefault();
         setBusy(true);
@@ -121,7 +121,10 @@ export function RequestForm({ kind }: { kind: string }) {
         <input type="checkbox" name="consent" required />I agree that PV-HRO may
         use this information to respond to my request.
       </label>
-      <button className="btn mt-4" disabled={busy}>
+      <button
+        className="btn mt-4 rounded-[8px]! [background:var(--orange-dark)]! shadow-[0_6px_0_#1b285010]! gap-4! [&:hover:not(:disabled)]:[background:var(--navy-dark)]! [&:hover:not(:disabled)]:shadow-[0_10px_24px_#1b285026]!"
+        disabled={busy}
+      >
         {busy ? "Submitting…" : "Submit request"}
       </button>
       <p role="status">{status}</p>

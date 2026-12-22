@@ -17,9 +17,9 @@ export function HeroArtwork() {
           gradientTransform="matrix(0 325 -325 0 360 366)"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#5FAD41" stopOpacity=".23" />
-          <stop offset=".62" stopColor="#5FAD41" stopOpacity=".08" />
-          <stop offset="1" stopColor="#14562B" stopOpacity="0" />
+          <stop stopColor="#de511c" stopOpacity=".23" />
+          <stop offset=".62" stopColor="#de511c" stopOpacity=".08" />
+          <stop offset="1" stopColor="#273866" stopOpacity="0" />
         </radialGradient>
         <linearGradient
           id="shell"
@@ -29,10 +29,10 @@ export function HeroArtwork() {
           y2="612"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#C9A227" />
-          <stop offset=".32" stopColor="#5FAD41" />
-          <stop offset=".68" stopColor="#14562B" />
-          <stop offset="1" stopColor="#8B5E3C" />
+          <stop stopColor="#de511c" />
+          <stop offset=".32" stopColor="#de511c" />
+          <stop offset=".68" stopColor="#273866" />
+          <stop offset="1" stopColor="#a83b12" />
         </linearGradient>
         <linearGradient
           id="shellEdge"
@@ -42,9 +42,9 @@ export function HeroArtwork() {
           y2="551"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#F5EFE0" stopOpacity=".8" />
-          <stop offset=".45" stopColor="#5FAD41" stopOpacity=".32" />
-          <stop offset="1" stopColor="#C9A227" stopOpacity=".75" />
+          <stop stopColor="#f6f7fb" stopOpacity=".8" />
+          <stop offset=".45" stopColor="#de511c" stopOpacity=".32" />
+          <stop offset="1" stopColor="#de511c" stopOpacity=".75" />
         </linearGradient>
         <linearGradient
           id="figure"
@@ -54,9 +54,9 @@ export function HeroArtwork() {
           y2="547"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#F5EFE0" />
-          <stop offset=".5" stopColor="#DCE8D4" />
-          <stop offset="1" stopColor="#5FAD41" />
+          <stop stopColor="#f6f7fb" />
+          <stop offset=".5" stopColor="#e9edf6" />
+          <stop offset="1" stopColor="#de511c" />
         </linearGradient>
         <linearGradient
           id="figureShade"
@@ -66,9 +66,9 @@ export function HeroArtwork() {
           y2="546"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#5FAD41" />
-          <stop offset=".52" stopColor="#F5EFE0" />
-          <stop offset="1" stopColor="#14562B" />
+          <stop stopColor="#de511c" />
+          <stop offset=".52" stopColor="#f6f7fb" />
+          <stop offset="1" stopColor="#273866" />
         </linearGradient>
         <linearGradient
           id="goldLine"
@@ -78,9 +78,9 @@ export function HeroArtwork() {
           y2="591"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#C9A227" stopOpacity=".1" />
-          <stop offset=".5" stopColor="#C9A227" stopOpacity=".55" />
-          <stop offset="1" stopColor="#C9A227" stopOpacity=".08" />
+          <stop stopColor="#de511c" stopOpacity=".1" />
+          <stop offset=".5" stopColor="#de511c" stopOpacity=".55" />
+          <stop offset="1" stopColor="#de511c" stopOpacity=".08" />
         </linearGradient>
         <filter
           id="softShadow"
@@ -114,16 +114,16 @@ export function HeroArtwork() {
           cy="370"
           rx="219"
           ry="252"
-          stroke="#F5EFE0"
+          stroke="#f6f7fb"
           strokeOpacity=".13"
         />
         <path
           d="M142 333C159 209 251 118 360 118C486 118 588 231 588 370"
-          stroke="#F5EFE0"
+          stroke="#f6f7fb"
           strokeOpacity=".16"
         />
-        <circle cx="150" cy="330" r="3" fill="#C9A227" />
-        <circle cx="571" cy="252" r="2.5" fill="#C9A227" />
+        <circle cx="150" cy="330" r="3" fill="#de511c" />
+        <circle cx="571" cy="252" r="2.5" fill="#de511c" />
       </g>
 
       <ellipse
@@ -131,27 +131,27 @@ export function HeroArtwork() {
         cy="563"
         rx="196"
         ry="58"
-        fill="#0B2414"
+        fill="#1b2850"
         fillOpacity=".52"
         filter="url(#softShadow)"
       />
 
       <g className="[transform-box:view-box] origin-center motion-safe:animate-[hero-float_8s_ease-in-out_infinite]">
-        <circle cx="527" cy="214" r="25" fill="#5FAD41" fillOpacity=".14" />
-        <circle cx="527" cy="214" r="13" fill="#C9A227" fillOpacity=".7" />
-        <circle cx="527" cy="214" r="6" fill="#F5EFE0" />
-        <circle cx="180" cy="456" r="16" fill="#C9A227" fillOpacity=".14" />
-        <circle cx="180" cy="456" r="7" fill="#C9A227" fillOpacity=".8" />
+        <circle cx="527" cy="214" r="25" fill="#de511c" fillOpacity=".14" />
+        <circle cx="527" cy="214" r="13" fill="#de511c" fillOpacity=".7" />
+        <circle cx="527" cy="214" r="6" fill="#f6f7fb" />
+        <circle cx="180" cy="456" r="16" fill="#de511c" fillOpacity=".14" />
+        <circle cx="180" cy="456" r="7" fill="#de511c" fillOpacity=".8" />
         <path
           d="M552 404L561 421L579 430L561 438L552 456L544 438L526 430L544 421L552 404Z"
-          fill="#C9A227"
+          fill="#de511c"
           fillOpacity=".7"
         />
       </g>
 
       <path
         d="M133 513C160 433 207 374 266 356C298 346 323 362 337 386C346 402 350 423 352 442C358 410 371 384 394 369C431 344 472 352 508 381C548 414 575 464 591 519C548 494 507 486 469 497C425 510 394 553 358 579C323 552 290 514 247 500C210 488 172 493 133 513Z"
-        fill="#0B2414"
+        fill="#1b2850"
         fillOpacity=".7"
         filter="url(#figureShadow)"
       />
@@ -165,14 +165,14 @@ export function HeroArtwork() {
       />
       <path
         d="M145 475C173 410 214 365 265 349C296 340 318 359 331 388M582 490C558 426 527 378 490 354C459 334 429 337 404 355"
-        stroke="#F5EFE0"
+        stroke="#f6f7fb"
         strokeOpacity=".47"
         strokeWidth="2"
         strokeLinecap="round"
       />
       <path
         d="M146 489C185 478 221 480 252 489C297 502 324 537 358 561C390 538 422 502 465 489C503 478 544 483 584 500"
-        stroke="#C9A227"
+        stroke="#de511c"
         strokeOpacity=".37"
         strokeWidth="1"
       />
@@ -183,7 +183,7 @@ export function HeroArtwork() {
           cy="553"
           rx="122"
           ry="21"
-          fill="#0B2414"
+          fill="#1b2850"
           fillOpacity=".48"
         />
 
@@ -194,19 +194,19 @@ export function HeroArtwork() {
         />
         <path
           d="M273 393L247 437L231 465"
-          stroke="#F5EFE0"
+          stroke="#f6f7fb"
           strokeWidth="16"
           strokeLinecap="round"
         />
         <path
           d="M303 395L327 427L339 462"
-          stroke="#F5EFE0"
+          stroke="#f6f7fb"
           strokeWidth="15"
           strokeLinecap="round"
         />
         <path
           d="M276 478L266 532M302 479L309 532"
-          stroke="#5FAD41"
+          stroke="#de511c"
           strokeWidth="17"
           strokeLinecap="round"
         />
@@ -218,19 +218,19 @@ export function HeroArtwork() {
         />
         <path
           d="M421 394L395 430L380 463"
-          stroke="#5FAD41"
+          stroke="#de511c"
           strokeWidth="15"
           strokeLinecap="round"
         />
         <path
           d="M451 395L476 425L490 462"
-          stroke="#F5EFE0"
+          stroke="#f6f7fb"
           strokeWidth="15"
           strokeLinecap="round"
         />
         <path
           d="M426 479L416 532M452 480L460 532"
-          stroke="#5FAD41"
+          stroke="#de511c"
           strokeWidth="17"
           strokeLinecap="round"
         />
@@ -242,26 +242,26 @@ export function HeroArtwork() {
         />
         <path
           d="M340 372L308 416L292 455"
-          stroke="#C9A227"
+          stroke="#de511c"
           strokeWidth="19"
           strokeLinecap="round"
         />
         <path
           d="M382 372L412 412L428 450"
-          stroke="#F5EFE0"
+          stroke="#f6f7fb"
           strokeWidth="19"
           strokeLinecap="round"
         />
         <path
           d="M342 485L332 548M379 486L388 548"
-          stroke="#5FAD41"
+          stroke="#de511c"
           strokeWidth="21"
           strokeLinecap="round"
         />
 
         <path
           d="M286 329C281 319 283 308 291 301M435 330C440 320 438 310 431 304M360 284C354 272 357 261 365 254"
-          stroke="#F2E6C7"
+          stroke="#ffe8df"
           strokeOpacity=".65"
           strokeWidth="2"
           strokeLinecap="round"
@@ -270,12 +270,12 @@ export function HeroArtwork() {
 
       <path
         d="M185 599C238 622 292 635 358 635C424 635 478 622 531 599"
-        stroke="#C9BA89"
+        stroke="#f3a586"
         strokeOpacity=".32"
       />
       <path
         d="M231 622C271 635 314 642 358 642C402 642 445 635 485 622"
-        stroke="#D8D0B0"
+        stroke="#e0e5ef"
         strokeOpacity=".16"
       />
     </svg>

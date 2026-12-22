@@ -7,13 +7,22 @@ export default function Page() {
       <p>Proposed programme areas and implementation objectives.</p>
       <ProgramCards />
       <div className="flex flex-wrap gap-3">
-        <Link className="amount-choice" href="/sdgs">
+        <Link
+          className="amount-choice rounded-[7px]! [&.selected]:[background:var(--navy)]! [&.selected]:border-[var(--navy)]!"
+          href="/sdgs"
+        >
           SDG development framework
         </Link>
-        <Link className="amount-choice" href="/activities">
+        <Link
+          className="amount-choice rounded-[7px]! [&.selected]:[background:var(--navy)]! [&.selected]:border-[var(--navy)]!"
+          href="/activities"
+        >
           Activities &amp; campaigns
         </Link>
-        <Link className="amount-choice" href="/case-study">
+        <Link
+          className="amount-choice rounded-[7px]! [&.selected]:[background:var(--navy)]! [&.selected]:border-[var(--navy)]!"
+          href="/case-study"
+        >
           Submit a case study
         </Link>
       </div>
