@@ -4,11 +4,11 @@ export const metadata = { title: "Member red alert" };
 export default function Page() {
   return (
     <section className="wrap grid gap-7">
-      <p className="eyebrow flex! items-center! gap-2.5! tracking-[0.15em]! [&::before]:[content:'']! [&::before]:w-5! [&::before]:h-0.5! [&::before]:shrink-0! [&::before]:[background:var(--orange)]!">
+      <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
         Member welfare & responsible escalation
       </p>
       <h1>Member red alert</h1>
-      <p className="panel border-red-300 rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!">
+      <p className="panel rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]">
         In immediate danger?{" "}
         <a className="font-bold underline" href="tel:112">
           Call 112

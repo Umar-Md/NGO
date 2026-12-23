@@ -16,13 +16,13 @@ export function MemberAlert() {
   if (loading) return <p role="status">Checking your member session...</p>;
   if (!signedIn)
     return (
-      <div className="panel grid gap-3 rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!">
+      <div className="panel grid gap-3 rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]">
         <h3>Sign in to submit a member alert</h3>
         <p>
           Member alerts are private requests to the PV-HRO administration team.
         </p>
         <Link
-          className="btn w-fit rounded-[8px]! [background:var(--orange-dark)]! shadow-[0_6px_0_#1b285010]! gap-4! [&:hover:not(:disabled)]:[background:var(--navy-dark)]! [&:hover:not(:disabled)]:shadow-[0_10px_24px_#1b285026]!"
+          className="btn w-fit rounded-lg bg-brand-action shadow-[0_6px_0_#1b285010] gap-4 hover:not-disabled:bg-brand-ink hover:not-disabled:shadow-[0_10px_24px_#1b285026]"
           href="/profile"
         >
           Sign in to your profile
@@ -38,7 +38,7 @@ export function MemberAlert() {
     );
   return (
     <form
-      className="panel max-w-2xl rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!"
+      className="panel max-w-2xl rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]"
       onSubmit={async (e) => {
         e.preventDefault();
         const form = e.currentTarget;
@@ -88,12 +88,12 @@ export function MemberAlert() {
         registered contact details to review and respond to this alert.
       </label>
       <button
-        className="btn rounded-[8px]! [background:var(--orange-dark)]! shadow-[0_6px_0_#1b285010]! gap-4! [&:hover:not(:disabled)]:[background:var(--navy-dark)]! [&:hover:not(:disabled)]:shadow-[0_10px_24px_#1b285026]!"
+        className="btn rounded-lg bg-brand-action shadow-[0_6px_0_#1b285010] gap-4 hover:not-disabled:bg-brand-ink hover:not-disabled:shadow-[0_10px_24px_#1b285026]"
         disabled={busy}
       >
         {busy ? "Submitting..." : "Submit private member alert"}
       </button>
-      <p className="mt-4 break-words" role="status">
+      <p className="mt-4 wrap-break-word" role="status">
         {message}
       </p>
     </form>

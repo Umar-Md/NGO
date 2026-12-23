@@ -6,16 +6,19 @@ export function ProgramCards({ limit }: { limit?: number }) {
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {programs.slice(0, limit).map((p, i) => (
         <Link
-          className="program-card panel grid gap-4 rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]! relative! overflow-hidden! min-h-[275px]! bg-[#fffdf9]! p-7.5! gap-3! [&:nth-child(3n_+_2)]:bg-[#eef0f7]! [&_h3]:text-[25px]! [&_h3]:max-w-[90%]! [&_>_p]:text-[var(--muted)]! [&_>_p]:text-[14px]! [&_>_svg]:mt-[auto]! [&_>_svg]:text-[var(--orange-dark)]! [&::after]:[content:'']! [&::after]:absolute! [&::after]:w-20! [&::after]:h-20! [&::after]:right-[-40px]! [&::after]:bottom-[-40px]! [&::after]:[border:1px_solid_var(--orange)]! [&::after]:rounded-[50%]! [&::after]:[transition:transform_0.3s]! [&:hover::after]:[transform:scale(2.5)]! max-[768px]:min-h-62.5!"
+          className="program-card panel relative grid min-h-62.5 gap-3 overflow-hidden rounded-xl border-brand-line bg-brand-paper p-7.5 no-underline shadow-[0_6px_20px_#1b285004] transition-[translate,border-color,box-shadow] duration-250 hover:-translate-y-1.25 hover:border-brand-orange hover:shadow-[0_16px_35px_#1b285012] nth-[3n+2]:bg-[#eef0f7] after:absolute after:-right-10 after:-bottom-10 after:size-20 after:rounded-full after:border after:border-brand-orange after:transition-transform after:duration-300 hover:after:scale-250 md:min-h-[275px]"
           href={"/programs/" + p.slug}
           key={p.slug}
         >
-          <span className="eyebrow flex! items-center! gap-2.5! tracking-[0.15em]! [&::before]:[content:'']! [&::before]:w-5! [&::before]:h-0.5! [&::before]:shrink-0! [&::before]:[background:var(--orange)]!">
+          <span className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
             Objective {String(i + 1).padStart(2, "0")}
           </span>
-          <h3>{p.title}</h3>
-          <p>{p.description}</p>
-          <ArrowUpRight aria-hidden="true" />
+          <h3 className="max-w-[90%] text-[25px]">{p.title}</h3>
+          <p className="text-sm text-brand-muted">{p.description}</p>
+          <ArrowUpRight
+            className="mt-auto text-brand-action"
+            aria-hidden="true"
+          />
         </Link>
       ))}
     </div>

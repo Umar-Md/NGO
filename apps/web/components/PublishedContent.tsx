@@ -64,7 +64,7 @@ export function PublishedContent({
         className={`grid gap-4 ${directory ? "sm:grid-cols-3" : ""}`}
         onSubmit={(e) => e.preventDefault()}
       >
-        <label className="field !m-0">
+        <label className="field m-0">
           {directory
             ? "Find by name, role, reference or place"
             : "Search published information"}
@@ -80,7 +80,7 @@ export function PublishedContent({
         </label>
         {directory && (
           <>
-            <label className="field !m-0">
+            <label className="field m-0">
               Country
               <input
                 value={filters.country}
@@ -92,7 +92,7 @@ export function PublishedContent({
                 }}
               />
             </label>
-            <label className="field !m-0">
+            <label className="field m-0">
               State / region
               <input
                 value={filters.state}
@@ -112,25 +112,25 @@ export function PublishedContent({
       ) : error ? (
         <p
           role="status"
-          className="panel rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!"
+          className="panel rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]"
         >
           {error}
         </p>
       ) : !data?.items.length ? (
-        <p className="panel rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!">
+        <p className="panel rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]">
           {filters.search || filters.country || filters.state
             ? "No published entries match your search."
             : empty}
         </p>
       ) : (
         <>
-          <p className="text-sm text-[#616b80]">
+          <p className="text-sm text-brand-muted">
             {data.total} published {data.total === 1 ? "entry" : "entries"}
           </p>
           <div className="grid items-start gap-5 md:grid-cols-2">
             {data.items.map((entry) => (
               <article
-                className="panel grid gap-3 rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!"
+                className="panel grid gap-3 rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]"
                 key={entry.id}
               >
                 {entry.details.imageUrl && (
@@ -139,11 +139,11 @@ export function PublishedContent({
                     alt={entry.title}
                     loading="lazy"
                     referrerPolicy="no-referrer"
-                    className="aspect-[3/2] w-full rounded-xl object-cover"
+                    className="aspect-3/2 w-full rounded-xl object-cover"
                   />
                 )}
                 {entry.details.role && (
-                  <p className="eyebrow flex! items-center! gap-2.5! tracking-[0.15em]! [&::before]:[content:'']! [&::before]:w-5! [&::before]:h-0.5! [&::before]:shrink-0! [&::before]:[background:var(--orange)]!">
+                  <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
                     {entry.details.role}
                   </p>
                 )}
@@ -176,7 +176,7 @@ export function PublishedContent({
                 {entry.details.summary && (
                   <p className="font-semibold">{entry.details.summary}</p>
                 )}
-                <p className="whitespace-pre-line break-words">
+                <p className="whitespace-pre-line wrap-break-word">
                   {entry.details.body}
                 </p>
                 {entry.details.linkUrl && (
@@ -196,7 +196,7 @@ export function PublishedContent({
           </div>
           <div className="flex items-center gap-4">
             <button
-              className="btn rounded-[8px]! [background:var(--orange-dark)]! shadow-[0_6px_0_#1b285010]! gap-4! [&:hover:not(:disabled)]:[background:var(--navy-dark)]! [&:hover:not(:disabled)]:shadow-[0_10px_24px_#1b285026]!"
+              className="btn rounded-lg bg-brand-action shadow-[0_6px_0_#1b285010] gap-4 hover:not-disabled:bg-brand-ink hover:not-disabled:shadow-[0_10px_24px_#1b285026]"
               disabled={page <= 1}
               onClick={() => setPage((p) => p - 1)}
             >
@@ -207,7 +207,7 @@ export function PublishedContent({
               {Math.max(1, Math.ceil(data.total / data.pageSize))}
             </span>
             <button
-              className="btn rounded-[8px]! [background:var(--orange-dark)]! shadow-[0_6px_0_#1b285010]! gap-4! [&:hover:not(:disabled)]:[background:var(--navy-dark)]! [&:hover:not(:disabled)]:shadow-[0_10px_24px_#1b285026]!"
+              className="btn rounded-lg bg-brand-action shadow-[0_6px_0_#1b285010] gap-4 hover:not-disabled:bg-brand-ink hover:not-disabled:shadow-[0_10px_24px_#1b285026]"
               disabled={page * data.pageSize >= data.total}
               onClick={() => setPage((p) => p + 1)}
             >

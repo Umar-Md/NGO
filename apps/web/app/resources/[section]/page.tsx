@@ -31,7 +31,7 @@ export default async function Page({
   if (!title) notFound();
   return (
     <article className="wrap grid gap-6">
-      <p className="eyebrow flex! items-center! gap-2.5! tracking-[0.15em]! [&::before]:[content:'']! [&::before]:w-5! [&::before]:h-0.5! [&::before]:shrink-0! [&::before]:[background:var(--orange)]!">
+      <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
         Rights awareness & useful resources
       </p>
       <h1>{title}</h1>
@@ -49,7 +49,7 @@ export default async function Page({
                 href={url}
                 target="_blank"
                 rel="noreferrer"
-                className="panel no-underline rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!"
+                className="panel rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004] no-underline [transition:transform_0.25s,border-color_0.25s,box-shadow_0.25s] hover:-translate-y-1.25 hover:border-brand-orange hover:shadow-[0_16px_35px_#1b285012]"
               >
                 <h3>{name}</h3>
                 <p>{description}</p>
@@ -70,7 +70,7 @@ export default async function Page({
             for current criteria and assistance.
           </p>
           <Link
-            className="btn w-fit rounded-[8px]! [background:var(--orange-dark)]! shadow-[0_6px_0_#1b285010]! gap-4! [&:hover:not(:disabled)]:[background:var(--navy-dark)]! [&:hover:not(:disabled)]:shadow-[0_10px_24px_#1b285026]!"
+            className="btn w-fit rounded-lg bg-brand-action shadow-[0_6px_0_#1b285010] gap-4 hover:not-disabled:bg-brand-ink hover:not-disabled:shadow-[0_10px_24px_#1b285026]"
             href="/get-help"
           >
             Request guidance
@@ -85,7 +85,7 @@ export default async function Page({
             pre-litigation disputes. The appropriate State or District Legal
             Services Authority can explain the referral process.
           </p>
-          <section className="panel grid gap-3 rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!">
+          <section className="panel grid gap-3 rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]">
             <h2>Check eligibility before applying</h2>
             <p>
               NALSA explains that divorce matters and non-compoundable offences
@@ -138,7 +138,7 @@ export default async function Page({
             and sustainable development.
           </p>
           <a
-            className="panel underline rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!"
+            className="panel rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004] no-underline [transition:transform_0.25s,border-color_0.25s,box-shadow_0.25s] hover:-translate-y-1.25 hover:border-brand-orange hover:shadow-[0_16px_35px_#1b285012]"
             href="https://www.un.org/en/about-us/universal-declaration-of-human-rights"
             target="_blank"
             rel="noreferrer"
@@ -146,7 +146,7 @@ export default async function Page({
             United Nations: Universal Declaration of Human Rights
           </a>
           <a
-            className="panel underline rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!"
+            className="panel rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004] no-underline [transition:transform_0.25s,border-color_0.25s,box-shadow_0.25s] hover:-translate-y-1.25 hover:border-brand-orange hover:shadow-[0_16px_35px_#1b285012]"
             href="https://sdgs.un.org/2030agenda"
             target="_blank"
             rel="noreferrer"
@@ -175,7 +175,7 @@ export default async function Page({
             ].map(([label, file]) => (
               <a
                 key={file}
-                className="panel underline rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!"
+                className="panel rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004] no-underline [transition:transform_0.25s,border-color_0.25s,box-shadow_0.25s] hover:-translate-y-1.25 hover:border-brand-orange hover:shadow-[0_16px_35px_#1b285012]"
                 href={`/downloads/${file}`}
                 download
               >
@@ -194,7 +194,7 @@ export default async function Page({
         <div className="grid gap-4 sm:grid-cols-2">
           {resourceLinks.map(([name, description, url]) => (
             <a
-              className="panel no-underline rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!"
+              className="panel rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004] no-underline [transition:transform_0.25s,border-color_0.25s,box-shadow_0.25s] hover:-translate-y-1.25 hover:border-brand-orange hover:shadow-[0_16px_35px_#1b285012]"
               href={url}
               key={url}
               target="_blank"
@@ -215,7 +215,7 @@ export default async function Page({
             partnership with PV-HRO.
           </p>
           <a
-            className="btn w-fit rounded-[8px]! [background:var(--orange-dark)]! shadow-[0_6px_0_#1b285010]! gap-4! [&:hover:not(:disabled)]:[background:var(--navy-dark)]! [&:hover:not(:disabled)]:shadow-[0_10px_24px_#1b285026]!"
+            className="btn w-fit rounded-lg bg-brand-action shadow-[0_6px_0_#1b285010] gap-4 hover:not-disabled:bg-brand-ink hover:not-disabled:shadow-[0_10px_24px_#1b285026]"
             href="https://ngodarpan.gov.in/"
             target="_blank"
             rel="noreferrer"

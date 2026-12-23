@@ -39,7 +39,7 @@ export function Receipt({ receipt: r }: { receipt: ReceiptData }) {
             </div>
             <div>
               <dt>Received from</dt>
-              <dd className="break-words">{r.details.fullName}</dd>
+              <dd className="wrap-break-word">{r.details.fullName}</dd>
             </div>
             <div>
               <dt>Purpose</dt>
@@ -73,14 +73,14 @@ export function Receipt({ receipt: r }: { receipt: ReceiptData }) {
       <div className="flex flex-wrap justify-center gap-3">
         <button
           type="button"
-          className="btn rounded-[8px]! [background:var(--orange-dark)]! shadow-[0_6px_0_#1b285010]! gap-4! [&:hover:not(:disabled)]:[background:var(--navy-dark)]! [&:hover:not(:disabled)]:shadow-[0_10px_24px_#1b285026]!"
+          className="btn rounded-lg bg-brand-action shadow-[0_6px_0_#1b285010] gap-4 hover:not-disabled:bg-brand-ink hover:not-disabled:shadow-[0_10px_24px_#1b285026]"
           onClick={() => downloadReceipt(r)}
         >
           Download receipt
         </button>
         <button
           type="button"
-          className="btn rounded-[8px]! [background:var(--orange-dark)]! shadow-[0_6px_0_#1b285010]! gap-4! [&:hover:not(:disabled)]:[background:var(--navy-dark)]! [&:hover:not(:disabled)]:shadow-[0_10px_24px_#1b285026]!"
+          className="btn rounded-lg bg-brand-action shadow-[0_6px_0_#1b285010] gap-4 hover:not-disabled:bg-brand-ink hover:not-disabled:shadow-[0_10px_24px_#1b285026]"
           onClick={() => window.print()}
         >
           Print / Save as PDF

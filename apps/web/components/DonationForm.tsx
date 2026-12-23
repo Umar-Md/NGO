@@ -39,7 +39,7 @@ export function DonationForm() {
   return (
     <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr]">
       <form
-        className="panel rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!"
+        className="panel rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]"
         onSubmit={async (event) => {
           event.preventDefault();
           if (order && !receipt) {
@@ -90,7 +90,7 @@ export function DonationForm() {
           }
         }}
       >
-        <p className="eyebrow flex! items-center! gap-2.5! tracking-[0.15em]! [&::before]:[content:'']! [&::before]:w-5! [&::before]:h-0.5! [&::before]:shrink-0! [&::before]:[background:var(--orange)]!">
+        <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
           Give with purpose
         </p>
         <h3 className="mt-2">Your kindness. A stronger community.</h3>
@@ -106,7 +106,7 @@ export function DonationForm() {
                 type="button"
                 key={v}
                 aria-pressed={amount === String(v)}
-                className={`amount-choice ${amount === String(v) ? "selected" : ""} rounded-[7px]! [&.selected]:[background:var(--navy)]! [&.selected]:border-[var(--navy)]!`}
+                className={`amount-choice ${amount === String(v) ? "selected" : ""} rounded-[7px] [&.selected]:bg-brand-navy [&.selected]:border-brand-navy`}
                 onClick={() => setAmount(String(v))}
               >
                 ₹{v.toLocaleString("en-IN")}
@@ -191,7 +191,7 @@ export function DonationForm() {
           </span>
         </label>
         <button
-          className="btn mt-5 w-full rounded-[8px]! [background:var(--orange-dark)]! shadow-[0_6px_0_#1b285010]! gap-4! [&:hover:not(:disabled)]:[background:var(--navy-dark)]! [&:hover:not(:disabled)]:shadow-[0_10px_24px_#1b285026]!"
+          className="btn mt-5 w-full rounded-lg bg-brand-action shadow-[0_6px_0_#1b285010] gap-4 hover:not-disabled:bg-brand-ink hover:not-disabled:shadow-[0_10px_24px_#1b285026]"
           disabled={busy || enabled !== true}
         >
           {busy
@@ -200,26 +200,26 @@ export function DonationForm() {
               ? "Online donations opening soon"
               : "Donate with Razorpay"}
         </button>
-        <p className="mt-3 text-center text-xs text-[#616b80]">
+        <p className="mt-3 text-center text-xs text-brand-muted">
           Secure checkout · INR · Receipt after payment confirmation
         </p>
       </form>
       <div className="grid content-start gap-5" aria-live="polite">
         {message && (
           <p
-            className="panel rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!"
+            className="panel rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]"
             role="status"
           >
             {message}
           </p>
         )}
         {order && !receipt && (
-          <div className="panel grid gap-3 rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!">
+          <div className="panel grid gap-3 rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]">
             <h3>Track your contribution</h3>
             <p className="break-all text-xs">Reference: {order.id}</p>
             <button
               type="button"
-              className="btn rounded-[8px]! [background:var(--orange-dark)]! shadow-[0_6px_0_#1b285010]! gap-4! [&:hover:not(:disabled)]:[background:var(--navy-dark)]! [&:hover:not(:disabled)]:shadow-[0_10px_24px_#1b285026]!"
+              className="btn rounded-lg bg-brand-action shadow-[0_6px_0_#1b285010] gap-4 hover:not-disabled:bg-brand-ink hover:not-disabled:shadow-[0_10px_24px_#1b285026]"
               disabled={busy}
               onClick={async () => {
                 setBusy(true);
@@ -236,7 +236,7 @@ export function DonationForm() {
             </button>
             <button
               type="button"
-              className="btn rounded-[8px]! [background:var(--orange-dark)]! shadow-[0_6px_0_#1b285010]! gap-4! [&:hover:not(:disabled)]:[background:var(--navy-dark)]! [&:hover:not(:disabled)]:shadow-[0_10px_24px_#1b285026]!"
+              className="btn rounded-lg bg-brand-action shadow-[0_6px_0_#1b285010] gap-4 hover:not-disabled:bg-brand-ink hover:not-disabled:shadow-[0_10px_24px_#1b285026]"
               disabled={busy}
               onClick={async () => {
                 setBusy(true);
@@ -280,8 +280,8 @@ export function DonationForm() {
         {receipt ? (
           <Receipt key={receipt.id} receipt={receipt} />
         ) : (
-          <div className="donation-note panel rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!">
-            <p className="eyebrow flex! items-center! gap-2.5! tracking-[0.15em]! [&::before]:[content:'']! [&::before]:w-5! [&::before]:h-0.5! [&::before]:shrink-0! [&::before]:[background:var(--orange)]!">
+          <div className="donation-note panel rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]">
+            <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
               A little goes a long way
             </p>
             <h3 className="mt-4">
@@ -291,7 +291,7 @@ export function DonationForm() {
               Your voluntary contribution supports awareness, dignity and
               community empowerment.
             </p>
-            <div className="my-6 h-px bg-[#de511c]" />
+            <div className="my-6 h-px bg-brand-orange" />
             <p className="text-sm">
               Once your payment is confirmed, watch your receipt print here.
               Download it or save a PDF for your records.

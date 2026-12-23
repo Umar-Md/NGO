@@ -12,7 +12,7 @@ export default function Page() {
       </p>
       <section
         aria-labelledby="helplines-heading"
-        className="panel grid gap-3 rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!"
+        className="panel grid gap-3 rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]"
       >
         <h2 id="helplines-heading">Emergency helplines</h2>
         <ul className="grid gap-2 sm:grid-cols-2">
@@ -32,13 +32,13 @@ export default function Page() {
       <RequestForm kind="help" />
       <section aria-labelledby="help-faq" className="grid gap-4">
         <h2 id="help-faq">Frequently asked questions</h2>
-        <details className="panel rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!">
+        <details className="panel rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]">
           <summary>Is PV-HRO guidance free?</summary>
           <p>
             Yes. Do not pay anyone to settle a complaint or request guidance.
           </p>
         </details>
-        <details className="panel rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!">
+        <details className="panel rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]">
           <summary>
             Does submitting a request guarantee a legal outcome?
           </summary>
@@ -47,14 +47,14 @@ export default function Page() {
             representation or a guaranteed result.
           </p>
         </details>
-        <details className="panel rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!">
+        <details className="panel rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]">
           <summary>What information should I include?</summary>
           <p>
             Share only what is needed for a response. Avoid including passwords,
             OTPs, bank details, or unnecessary sensitive information.
           </p>
         </details>
-        <details className="panel rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!">
+        <details className="panel rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]">
           <summary>How long will a response take?</summary>
           <p>
             Response times depend on the issue and staff availability. For

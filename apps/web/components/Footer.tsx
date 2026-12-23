@@ -2,21 +2,28 @@ import Link from "next/link";
 import { name, address, disclaimer } from "../content/site";
 export function Footer() {
   return (
-    <footer className="site-footer border-t-4 border-[#de511c] bg-[#1b2850] text-[#f6f7fb] relative! overflow-hidden! bg-[#111c3b]! border-0! [&_>_.grid]:pt-15! [&_h2]:max-w-105! [&_h2]:leading-[1.2]! [&_nav]:gap-[13px_24px]! [&_nav_a]:text-[12px]! max-[768px]:[&_>_.grid]:pt-10! max-[768px]:[&_nav]:grid-cols-2!">
-      <div className="footer-statement wrap relative! text-[clamp(38px,_6.5vw,_90px)]! leading-[1.06]! font-[500]! tracking-[-0.055em]! py-19! [border-bottom:1px_solid_#ffffff20]! [&_>_span]:text-[#b9c3db]! [&_em]:[font-family:Georgia,_serif]! [&_em]:text-[#ff8b59]! [&_em]:font-[400]! [&_>_a]:absolute! [&_>_a]:right-6! [&_>_a]:bottom-19! [&_>_a]:grid! [&_>_a]:place-items-center! [&_>_a]:w-22! [&_>_a]:h-22! [&_>_a]:[border:1px_solid_#ffffff40]! [&_>_a]:rounded-[50%]! [&_>_a]:text-[44px]! [&_>_a]:text-[#ffb99d]! [&_>_a]:no-underline! [&_>_a]:[transition:background_0.2s,_transform_0.2s]! [&_>_a:hover]:[background:var(--orange-dark)]! [&_>_a:hover]:text-[white]! [&_>_a:hover]:[transform:rotate(45deg)]! max-[768px]:py-[48px_90px]! max-[768px]:text-[clamp(34px,_7.5vw,_56px)]! max-[768px]:[&_>_a]:w-12! max-[768px]:[&_>_a]:h-12! max-[768px]:[&_>_a]:text-[26px]! max-[768px]:[&_>_a]:bottom-[25px]!">
-        <span>A fairer world starts</span>
+    <footer className="site-footer relative overflow-hidden bg-[#111c3b] text-[#f6f7fb]">
+      <div className="footer-statement wrap relative border-b border-white/12 pt-12 pb-22.5 text-[clamp(34px,7.5vw,56px)] leading-[1.06] font-medium tracking-[-0.055em] md:py-19 md:text-[clamp(38px,6.5vw,90px)]">
+        <span className="text-[#b9c3db]">A fairer world starts</span>
         <br />
-        with <em>our voice.</em>
-        <Link href="/volunteer" aria-label="Join us as a volunteer">
+        with{" "}
+        <em className="font-serif font-normal text-[#ff8b59]">our voice.</em>
+        <Link
+          className="absolute right-6 bottom-6.25 grid size-12 place-items-center rounded-full border border-white/25 text-[26px] text-[#ffb99d] no-underline transition-[background-color,rotate] duration-200 hover:rotate-45 hover:bg-brand-action hover:text-white md:bottom-19 md:size-22 md:text-[44px]"
+          href="/volunteer"
+          aria-label="Join us as a volunteer"
+        >
           &#8599;
         </Link>
       </div>
-      <div className="wrap grid gap-10 md:grid-cols-[1.2fr_1fr]">
+      <div className="wrap grid gap-10 pt-10 md:grid-cols-[1.2fr_1fr] md:pt-15">
         <div className="max-w-xl">
-          <p className="eyebrow !text-[#ffb99d] flex! items-center! gap-2.5! tracking-[0.15em]! [&::before]:[content:'']! [&::before]:w-5! [&::before]:h-0.5! [&::before]:shrink-0! [&::before]:[background:var(--orange)]!">
+          <p className="eyebrow text-[#ffb99d] flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
             People. Dignity. Justice.
           </p>
-          <h2 className="mt-3 text-3xl !text-white">{name}</h2>
+          <h2 className="mt-3 max-w-105 text-3xl leading-[1.2] text-white">
+            {name}
+          </h2>
           <p className="text-white/75">{address}</p>
           <p className="text-sm text-white/60">
             Registration stated in supplied profile: 705/2023 (verification
@@ -25,7 +32,7 @@ export function Footer() {
         </div>
         <nav
           aria-label="Footer navigation"
-          className="grid content-start gap-3 sm:grid-cols-2"
+          className="grid grid-cols-2 content-start gap-x-6 gap-y-3.25"
         >
           {[
             ["Get help", "get-help"],
@@ -52,7 +59,7 @@ export function Footer() {
             ["Membership policies", "membership/policy"],
           ].map(([label, path]) => (
             <Link
-              className="w-fit text-sm text-white/80 no-underline transition hover:text-[#ffb99d]"
+              className="w-fit text-xs text-white/80 no-underline transition hover:text-[#ffb99d]"
               key={path}
               href={"/" + path}
             >

@@ -6,7 +6,7 @@ export const metadata = { title: "Helpline & redressal guidance" };
 export default function Page() {
   return (
     <article className="wrap grid gap-7">
-      <p className="eyebrow flex! items-center! gap-2.5! tracking-[0.15em]! [&::before]:[content:'']! [&::before]:w-5! [&::before]:h-0.5! [&::before]:shrink-0! [&::before]:[background:var(--orange)]!">
+      <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
         Listen. Guide. Refer.
       </p>
       <h1>Helpline &amp; redressal guidance</h1>
@@ -15,7 +15,7 @@ export default function Page() {
         review your request and explain appropriate complaint or referral
         channels. This form is not monitored as an emergency dispatch service.
       </p>
-      <section className="panel grid gap-4 rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!">
+      <section className="panel grid gap-4 rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]">
         <h2>Need urgent help?</h2>
         <p>
           For immediate danger, call{" "}
@@ -64,7 +64,7 @@ export default function Page() {
         {serviceGroups.map((group) => (
           <details
             key={group.title}
-            className="panel rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!"
+            className="panel rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]"
           >
             <summary>{group.title}</summary>
             <p className="my-3">{group.description}</p>
@@ -81,10 +81,10 @@ export default function Page() {
         <ol className="grid gap-3 sm:grid-cols-4 lg:grid-cols-7">
           {steps.map((step, i) => (
             <li
-              className="panel !p-4 rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!"
+              className="panel p-4 rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]"
               key={step}
             >
-              <span className="eyebrow flex! items-center! gap-2.5! tracking-[0.15em]! [&::before]:[content:'']! [&::before]:w-5! [&::before]:h-0.5! [&::before]:shrink-0! [&::before]:[background:var(--orange)]!">
+              <span className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
                 0{i + 1}
               </span>
               <p>{step}</p>

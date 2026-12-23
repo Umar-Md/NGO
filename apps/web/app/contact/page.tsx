@@ -10,7 +10,7 @@ export default function Page() {
         In immediate danger? <a href="tel:112">Call 112</a>. Guidance is free.
         Never share OTPs or bank details.
       </p>
-      <section className="panel grid gap-3 rounded-[12px]! border-[var(--line)]! shadow-[0_6px_20px_#1b285004]! [a&]:no-underline! [a&]:[transition:transform_0.25s,_border-color_0.25s,_box-shadow_0.25s]! [a&:hover]:[transform:translateY(-5px)]! [a&:hover]:border-[var(--orange)]! [a&:hover]:shadow-[0_16px_35px_#1b285012]!">
+      <section className="panel grid gap-3 rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]">
         <h2>Correspondence address</h2>
         <p>{address}</p>
         <p>Contact the organisation before arranging an in-person visit.</p>

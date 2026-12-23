@@ -4,7 +4,7 @@ export const metadata = { title: "Membership | PV-HRO" };
 export default function Page() {
   return (
     <section className="wrap grid gap-6">
-      <p className="eyebrow flex! items-center! gap-2.5! tracking-[0.15em]! [&::before]:[content:'']! [&::before]:w-5! [&::before]:h-0.5! [&::before]:shrink-0! [&::before]:[background:var(--orange)]!">
+      <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
         Belong to something meaningful
       </p>
       <h1>

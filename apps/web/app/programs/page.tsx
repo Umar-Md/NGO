@@ -8,19 +8,19 @@ export default function Page() {
       <ProgramCards />
       <div className="flex flex-wrap gap-3">
         <Link
-          className="amount-choice rounded-[7px]! [&.selected]:[background:var(--navy)]! [&.selected]:border-[var(--navy)]!"
+          className="amount-choice rounded-[7px] [&.selected]:bg-brand-navy [&.selected]:border-brand-navy"
           href="/sdgs"
         >
           SDG development framework
         </Link>
         <Link
-          className="amount-choice rounded-[7px]! [&.selected]:[background:var(--navy)]! [&.selected]:border-[var(--navy)]!"
+          className="amount-choice rounded-[7px] [&.selected]:bg-brand-navy [&.selected]:border-brand-navy"
           href="/activities"
         >
           Activities &amp; campaigns
         </Link>
         <Link
-          className="amount-choice rounded-[7px]! [&.selected]:[background:var(--navy)]! [&.selected]:border-[var(--navy)]!"
+          className="amount-choice rounded-[7px] [&.selected]:bg-brand-navy [&.selected]:border-brand-navy"
           href="/case-study"
         >
           Submit a case study

@@ -1,20 +1,37 @@
 @import "tailwindcss";
 
-@layer components {
+@theme {
+  --color-brand-navy: #273866;
+  --color-brand-ink: #1b2850;
+  --color-brand-orange: #de511c;
+  --color-brand-action: #b63e12;
+  --color-brand-cream: #faf7f2;
+  --color-brand-paper: #fffdf9;
+  --color-brand-muted: #616b80;
+  --color-brand-line: #27386624;
+  --color-brand-light: #e9edf6;
+}
+
+@layer base {
   :root {
     --forest: #273866;
     --forest-deep: #1b2850;
     --ink: #1b2850;
-    --paper: #f6f7fb;
-    --surface: #ffffff;
+    --paper: #faf7f2;
+    --surface: #fffdf9;
     --sage: #e9edf6;
     --accent: #de511c;
     --gold: #de511c;
     --text: #29344d;
     --muted: #616b80;
-    --line: rgba(39, 56, 102, 0.13);
+    --line: #27386624;
     --red: #b91c1c;
     color-scheme: light;
+    --navy: #273866;
+    --navy-dark: #1b2850;
+    --orange: #de511c;
+    --orange-dark: #b63e12;
+    --cream: #faf7f2;
   }
 
   * {
@@ -59,6 +76,112 @@
     letter-spacing: -0.025em;
   }
 
+  p {
+    text-wrap: pretty;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 3px solid #de511c;
+    outline-offset: 4px;
+  }
+
+  input:not([type="checkbox"]),
+  textarea,
+  select {
+    width: 100%;
+    min-height: 48px;
+    border: 1px solid rgba(27, 40, 80, 0.2);
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: #ffffff;
+    color: var(--text);
+    font: inherit;
+    transition:
+      border-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+
+  textarea {
+    min-height: 130px;
+    resize: vertical;
+  }
+
+  input:not([type="checkbox"]):focus,
+  textarea:focus,
+  select:focus {
+    border-color: var(--forest);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(222, 81, 28, 0.18);
+  }
+
+  input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+    accent-color: var(--forest);
+  }
+
+  ::selection {
+    background: #e9edf6;
+    color: var(--forest-deep);
+  }
+
+  table {
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    border-bottom: 1px solid var(--line);
+    padding: 12px;
+    vertical-align: top;
+  }
+
+  th {
+    color: var(--forest-deep);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  details > summary {
+    color: var(--forest-deep);
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  button:disabled {
+    opacity: 0.5;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: "Aptos Display", "Segoe UI", Arial, sans-serif;
+    font-weight: 650;
+  }
+  h1,
+  h2 {
+    letter-spacing: -0.055em;
+  }
+  h2 {
+    line-height: 1.1;
+  }
+  p {
+    line-height: 1.75;
+  }
+  input:not([type="checkbox"]),
+  textarea,
+  select {
+    background: #fffdf9;
+    border-radius: 8px;
+  }
+}
+
+@layer components {
   .mission-hero {
     --hero-ink: #1b2850;
     --hero-red: #de511c;
@@ -607,19 +730,6 @@
     }
   }
 
-  p {
-    text-wrap: pretty;
-  }
-
-  a:focus-visible,
-  button:focus-visible,
-  input:focus-visible,
-  textarea:focus-visible,
-  select:focus-visible {
-    outline: 3px solid #de511c;
-    outline-offset: 4px;
-  }
-
   .wrap {
     max-width: 1280px;
     margin: auto;
@@ -689,75 +799,6 @@
     color: var(--ink);
     font-size: 0.94rem;
     font-weight: 600;
-  }
-
-  input:not([type="checkbox"]),
-  textarea,
-  select {
-    width: 100%;
-    min-height: 48px;
-    border: 1px solid rgba(27, 40, 80, 0.2);
-    border-radius: 12px;
-    padding: 12px 14px;
-    background: #ffffff;
-    color: var(--text);
-    font: inherit;
-    transition:
-      border-color 160ms ease,
-      box-shadow 160ms ease;
-  }
-
-  textarea {
-    min-height: 130px;
-    resize: vertical;
-  }
-
-  input:not([type="checkbox"]):focus,
-  textarea:focus,
-  select:focus {
-    border-color: var(--forest);
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(222, 81, 28, 0.18);
-  }
-
-  input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
-    flex: 0 0 auto;
-    accent-color: var(--forest);
-  }
-
-  ::selection {
-    background: #e9edf6;
-    color: var(--forest-deep);
-  }
-
-  table {
-    border-collapse: collapse;
-  }
-
-  th,
-  td {
-    border-bottom: 1px solid var(--line);
-    padding: 12px;
-    vertical-align: top;
-  }
-
-  th {
-    color: var(--forest-deep);
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  details > summary {
-    color: var(--forest-deep);
-    cursor: pointer;
-    font-weight: 700;
-  }
-
-  button:disabled {
-    opacity: 0.5;
   }
 
   .skip {
@@ -1029,40 +1070,5 @@
       scroll-behavior: auto !important;
       transition: none !important;
     }
-  }
-}
-
-@layer components {
-  :root {
-    --navy: #273866;
-    --navy-dark: #1b2850;
-    --orange: #de511c;
-    --orange-dark: #b63e12;
-    --cream: #faf7f2;
-    --paper: #faf7f2;
-    --surface: #fffdf9;
-    --line: #27386624;
-  }
-  h1,
-  h2,
-  h3 {
-    font-family: "Aptos Display", "Segoe UI", Arial, sans-serif;
-    font-weight: 650;
-  }
-  h1,
-  h2 {
-    letter-spacing: -0.055em;
-  }
-  h2 {
-    line-height: 1.1;
-  }
-  p {
-    line-height: 1.75;
-  }
-  input:not([type="checkbox"]),
-  textarea,
-  select {
-    background: #fffdf9;
-    border-radius: 8px;
   }
 }

@@ -107,7 +107,7 @@ export function HeroArtwork() {
       </defs>
 
       <circle cx="360" cy="366" r="325" fill="url(#halo)" />
-      <g className="[transform-box:view-box] origin-[360px_370px] motion-safe:animate-[hero-orbit_80s_linear_infinite]">
+      <g className="transform-view origin-[360px_370px] motion-safe:animate-[hero-orbit_80s_linear_infinite]">
         <ellipse cx="360" cy="370" rx="255" ry="293" stroke="url(#goldLine)" />
         <ellipse
           cx="360"
@@ -136,7 +136,7 @@ export function HeroArtwork() {
         filter="url(#softShadow)"
       />
 
-      <g className="[transform-box:view-box] origin-center motion-safe:animate-[hero-float_8s_ease-in-out_infinite]">
+      <g className="transform-view origin-center motion-safe:animate-[hero-float_8s_ease-in-out_infinite]">
         <circle cx="527" cy="214" r="25" fill="#de511c" fillOpacity=".14" />
         <circle cx="527" cy="214" r="13" fill="#de511c" fillOpacity=".7" />
         <circle cx="527" cy="214" r="6" fill="#f6f7fb" />
@@ -177,7 +177,7 @@ export function HeroArtwork() {
         strokeWidth="1"
       />
 
-      <g className="[transform-box:view-box] origin-[360px_540px] motion-safe:animate-[hero-float_7s_ease-in-out_infinite]">
+      <g className="transform-view origin-[360px_540px] motion-safe:animate-[hero-float_7s_ease-in-out_infinite]">
         <ellipse
           cx="359"
           cy="553"
