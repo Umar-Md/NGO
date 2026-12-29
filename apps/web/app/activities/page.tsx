@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { CardIcon } from "../../components/CardIcon";
 import { outreachActivities } from "../../content/organization";
 import { PublishedContent } from "../../components/PublishedContent";
 export const metadata = { title: "Activities, campaigns & outreach" };
 export default function Page() {
   return (
     <section className="wrap grid gap-7">
-      <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
+      <p className="section-label inline-flex w-fit rounded-full border border-brand-line bg-brand-paper/80 px-3 py-1 text-xs leading-5 font-medium tracking-normal text-brand-muted">
         Awareness in action
       </p>
       <h1>Activities &amp; campaigns</h1>
@@ -20,9 +21,12 @@ export default function Page() {
             className="panel rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]"
             key={activity}
           >
-            <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
+            <p className="section-label block text-sm leading-6 font-medium tracking-normal text-brand-muted">
               Programme approach {index + 1}
             </p>
+            <div className="mt-3">
+              <CardIcon label={activity} />
+            </div>
             <h3 className="mt-3">{activity}</h3>
           </article>
         ))}

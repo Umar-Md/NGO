@@ -28,7 +28,7 @@ const slides = [
     lead: "Real ",
     accent: "Support.",
     action: "Get free guidance",
-    href: "/get-help",
+    href: "/contact#guidance",
     secondary: "Discover our mission",
     secondaryHref: "/about",
     image: "/images/hero-community-awareness.jpg",
@@ -62,7 +62,7 @@ const slides = [
     lead: "",
     accent: "Communities.",
     action: "Become a member",
-    href: "/membership",
+    href: "/register",
     secondary: "Make a contribution",
     secondaryHref: "#donate",
     image: "/images/hero-community-support.jpg",
@@ -124,7 +124,7 @@ export function HeroSlider() {
     <MotionConfig reducedMotion="user">
       <section
         ref={region}
-        className="mission-hero [--hero-ink:#fffdf9] [--hero-red:#ff8b59] h-180 min-h-180 bg-brand-ink text-brand-paper before:absolute before:-z-3 before:w-150 before:h-150 before:right-[-220px] before:top-[-250px] before:border before:border-[#de511c70] before:rounded-full before:shadow-[0_0_0_85px_#de511c09,0_0_0_170px_#de511c06] max-md:h-235 max-md:min-h-235"
+        className="mission-hero [--hero-ink:#fffdf9] [--hero-red:#ff8b59] h-160 min-h-160 bg-brand-ink text-brand-paper before:absolute before:-z-3 before:w-150 before:h-150 before:right-[-220px] before:top-[-250px] before:border before:border-[#de511c70] before:rounded-full before:shadow-[0_0_0_85px_#de511c09,0_0_0_170px_#de511c06] max-md:h-215 max-md:min-h-215"
         role="region"
         aria-roledescription="carousel"
         aria-label="People's Voice: dignity, education and community"
@@ -278,14 +278,12 @@ export function HeroSlider() {
           JUSTICE
         </div>
 
-        <div className="mission-hero-content w-[56%] m-0 p-[92px_0_0_max(5vw,calc((100vw-1280px)/2+24px))] text-left min-[1600px]:pl-[calc((100vw-1280px)/2)] max-[1051px]:w-[59%] max-[1051px]:pl-8 max-md:w-full max-md:p-[40px_24px_0] max-[381px]:px-5">
-          <p className="mission-hero-kicker justify-start max-w-117.5 text-[9px] text-[#d5dcec] tracking-[0.15em] mb-8 [&_>_i]:w-7 [&_>_i]:bg-brand-orange [&_>_i]:h-0.5 [&_>_i:last-child]:hidden max-md:text-[8px] max-md:tracking-[0.07em] max-md:mb-6 max-md:gap-[9px] max-md:[&_>_i]:w-4.5">
-            <i aria-hidden="true" />
+        <div className="mission-hero-content w-[56%] m-0 p-[72px_0_0_max(5vw,calc((100vw-1280px)/2+24px))] text-left min-[1600px]:pl-[calc((100vw-1280px)/2)] max-[1051px]:w-[59%] max-[1051px]:pl-8 max-md:w-full max-md:p-[40px_24px_0] max-[381px]:px-5">
+          <p className="mission-hero-kicker justify-start max-w-117.5 text-[9px] text-[#d5dcec] tracking-normal mb-8 [&_>_i]:w-7 [&_>_i]:bg-brand-orange [&_>_i]:h-0.5 [&_>_i:last-child]:hidden max-md:text-[8px] max-md:mb-6 max-md:gap-[9px] max-md:[&_>_i]:w-4.5 normal-case">
             People&apos;s Voice Human Rights Organization
-            <i aria-hidden="true" />
           </p>
           <div
-            className="mission-hero-message min-h-[203px] max-md:min-h-25"
+            className="mission-hero-message min-h-34 max-md:min-h-21"
             aria-live={rotating ? "off" : "polite"}
             aria-atomic="true"
           >
@@ -300,7 +298,7 @@ export function HeroSlider() {
                 exit={{ opacity: 0, y: reduced ? 0 : -14 }}
                 transition={{ duration: reduced ? 0 : 0.45, ease }}
               >
-                <h1 className="mission-hero-title text-[clamp(60px,6.1vw,96px)] leading-[1.01] font-semibold tracking-[-0.065em] [&_em]:font-serif [&_em]:font-normal [&_em]:italic max-[1051px]:text-[65px] max-md:text-[clamp(43px,10.8vw,79px)] max-md:leading-none max-[381px]:text-[10.5vw]">
+                <h1 className="mission-hero-title text-display leading-[1.08] font-semibold tracking-[-0.045em] [&_em]:font-serif [&_em]:font-normal [&_em]:italic">
                   <span>{slide.line}</span>
                   <span>
                     {slide.lead}
@@ -310,7 +308,7 @@ export function HeroSlider() {
               </motion.div>
             </AnimatePresence>
           </div>
-          <p className="mission-hero-description w-[min(430px,90%)] m-[26px_0_0] text-[#c3cbde] text-[14px] min-h-22.5 [&_strong]:text-brand-paper [&_strong]:font-medium [&_strong]:mb-[7px] max-[1051px]:max-w-90 max-md:w-full max-md:max-w-112.5 max-md:p-0 max-md:text-[12px] max-md:mt-4.5 max-md:min-h-22">
+          <p className="mission-hero-description w-[min(430px,90%)] m-[20px_0_0] text-[#c3cbde] text-[14px] min-h-22.5 [&_strong]:text-brand-paper [&_strong]:font-medium [&_strong]:mb-[7px] max-[1051px]:max-w-90 max-md:w-full max-md:max-w-112.5 max-md:p-0 max-md:text-[12px] max-md:mt-4.5 max-md:min-h-22">
             <strong>We are an independent human rights NGO in India.</strong>
             We offer free guidance on rights violations, support with
             complaints, and referrals to appropriate authorities.

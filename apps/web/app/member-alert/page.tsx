@@ -4,7 +4,7 @@ export const metadata = { title: "Member red alert" };
 export default function Page() {
   return (
     <section className="wrap grid gap-7">
-      <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
+      <p className="section-label inline-flex w-fit rounded-full border border-brand-line bg-brand-paper/80 px-3 py-1 text-xs leading-5 font-medium tracking-normal text-brand-muted">
         Member welfare & responsible escalation
       </p>
       <h1>Member red alert</h1>

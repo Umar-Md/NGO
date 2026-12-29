@@ -1,5 +1,6 @@
 import { mission, vision } from "../../content/site";
 import Link from "next/link";
+import { CardIcon } from "../../components/CardIcon";
 import {
   foundation,
   foundingMission,
@@ -10,13 +11,14 @@ import {
 } from "../../content/organization";
 import { SectionLinks } from "../../components/SectionLinks";
 import { ProgramCards } from "../../components/ProgramCards";
+import { SectionHeading } from "../../components/SectionHeading";
 export const metadata = { title: "About PV-HRO" };
 export default function Page() {
   return (
     <article className="wrap grid gap-10">
       <header className="grid gap-5">
-        <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
-          Our NGO. Our purpose.
+        <p className="section-label inline-flex w-fit rounded-full border border-brand-line bg-brand-paper/80 px-3 py-1 text-xs leading-5 font-medium tracking-normal text-brand-muted">
+          About the organisation
         </p>
         <h1>
           People's Voice.
@@ -33,7 +35,7 @@ export default function Page() {
           </Link>
           <Link
             className="amount-choice rounded-[7px] [&.selected]:bg-brand-navy [&.selected]:border-brand-navy"
-            href="/membership"
+            href="/register"
           >
             Become a member
           </Link>
@@ -67,17 +69,19 @@ export default function Page() {
       </nav>
       <section id="purpose" className="grid scroll-mt-32 gap-5 md:grid-cols-2">
         <div className="panel grid gap-4 rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]">
-          <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
+          <p className="section-label block text-sm leading-6 font-medium tracking-normal text-brand-muted">
             Mission
           </p>
+          <CardIcon label="Mission" />
           <h2>A society without fear.</h2>
           <p>{mission}</p>
           <p>{foundingMission}</p>
         </div>
         <div className="panel grid content-start gap-4 bg-brand-light rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]">
-          <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
+          <p className="section-label block text-sm leading-6 font-medium tracking-normal text-brand-muted">
             Vision
           </p>
+          <CardIcon label="Vision" />
           <h2>Equality. Dignity. Justice.</h2>
           <p>{vision}</p>
           <h3>Our core values</h3>
@@ -89,18 +93,18 @@ export default function Page() {
         </div>
       </section>
       <section id="philosophy" className="grid scroll-mt-32 gap-5">
-        <div>
-          <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
-            Service philosophy
-          </p>
-          <h2 className="mt-2">People first. Responsible action.</h2>
-        </div>
+        <SectionHeading index="01" label="Service philosophy">
+          People first. Responsible action.
+        </SectionHeading>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {servicePhilosophy.map(([title, text]) => (
             <article
               className="panel rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]"
               key={title}
             >
+              <div className="mb-4">
+                <CardIcon label={title} />
+              </div>
               <h3>{title}</h3>
               <p className="mt-3">{text}</p>
             </article>
@@ -108,12 +112,9 @@ export default function Page() {
         </div>
       </section>
       <section id="fields" className="grid scroll-mt-32 gap-5">
-        <div>
-          <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
-            Fields of PV-HRO
-          </p>
-          <h2 className="mt-2">A connected approach to development.</h2>
-        </div>
+        <SectionHeading index="02" label="Fields of PV-HRO">
+          A connected approach to development.
+        </SectionHeading>
         <p>
           Our framework brings human rights awareness together with proposed
           social-development and welfare programmes.
@@ -124,8 +125,8 @@ export default function Page() {
               className="panel p-5 rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]"
               key={field}
             >
-              <span className="eyebrow mr-3 flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
-                {String(index + 1).padStart(2, "0")}
+              <span className="mr-3 inline-flex align-middle">
+                <CardIcon label={field} small />
               </span>
               {field}
             </li>
@@ -136,12 +137,9 @@ export default function Page() {
         </Link>
       </section>
       <section id="case-categories" className="grid scroll-mt-32 gap-5">
-        <div>
-          <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
-            Helpline & redressal
-          </p>
-          <h2 className="mt-2">Issues we can help you navigate.</h2>
-        </div>
+        <SectionHeading index="03" label="Helpline & redressal">
+          Issues we can help you navigate.
+        </SectionHeading>
         <p>
           Requests are reviewed for guidance or referral. PV-HRO does not
           investigate crimes, exercise police powers, provide medical treatment
@@ -171,7 +169,7 @@ export default function Page() {
         <div className="flex flex-wrap gap-3">
           <Link
             className="btn rounded-lg bg-brand-action shadow-[0_6px_0_#1b285010] gap-4 hover:not-disabled:bg-brand-ink hover:not-disabled:shadow-[0_10px_24px_#1b285026]"
-            href="/get-help"
+            href="/contact#guidance"
           >
             Submit a guidance request
           </Link>
@@ -184,17 +182,15 @@ export default function Page() {
         </div>
       </section>
       <section id="objectives" className="grid scroll-mt-32 gap-5">
-        <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
-          Ten major objectives
-        </p>
-        <h2>From awareness to accountability.</h2>
+        <SectionHeading index="04" label="Ten major objectives">
+          From awareness to accountability.
+        </SectionHeading>
         <ProgramCards />
       </section>
       <section className="grid gap-5">
-        <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
-          Explore PV-HRO
-        </p>
-        <h2>How we work, and how to take part.</h2>
+        <SectionHeading index="05" label="Explore PV-HRO">
+          How we work, and how to take part.
+        </SectionHeading>
         <SectionLinks links={aboutLinks} />
       </section>
     </article>

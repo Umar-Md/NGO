@@ -31,7 +31,7 @@ export default async function Page({
   if (!title) notFound();
   return (
     <article className="wrap grid gap-6">
-      <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
+      <p className="section-label inline-flex w-fit rounded-full border border-brand-line bg-brand-paper/80 px-3 py-1 text-xs leading-5 font-medium tracking-normal text-brand-muted">
         Rights awareness & useful resources
       </p>
       <h1>{title}</h1>
@@ -71,7 +71,7 @@ export default async function Page({
           </p>
           <Link
             className="btn w-fit rounded-lg bg-brand-action shadow-[0_6px_0_#1b285010] gap-4 hover:not-disabled:bg-brand-ink hover:not-disabled:shadow-[0_10px_24px_#1b285026]"
-            href="/get-help"
+            href="/contact#guidance"
           >
             Request guidance
           </Link>

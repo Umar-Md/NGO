@@ -46,6 +46,16 @@ async function loadCheckout() {
     });
   await loading;
 }
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    public readonly status: number,
+  ) {
+    super(message);
+    this.name = "ApiError";
+  }
+}
+
 export async function api<T>(path: string, data?: unknown): Promise<T> {
   const response = await fetch(
     path,
@@ -59,11 +69,14 @@ export async function api<T>(path: string, data?: unknown): Promise<T> {
   );
   if (!response.ok) {
     const message = await response.json().catch(() => ({}));
-    throw new Error(
+    throw new ApiError(
       message.error ||
         (response.status === 401
           ? "Please sign in to continue."
-          : "Unable to complete your request. Please try again."),
+          : response.status === 429
+            ? "Too many attempts. Please wait before trying again."
+            : "Unable to complete your request. Please try again."),
+      response.status,
     );
   }
   return response.status === 204 ? (undefined as T) : response.json();

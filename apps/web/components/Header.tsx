@@ -1,86 +1,157 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+
+const links = [
+  ["Home", "/"],
+  ["About", "/about"],
+  ["Our Work", "/programs"],
+  ["Resources", "/resources"],
+  ["Media Room", "/media"],
+  ["Contact", "/contact"],
+] as const;
 
 export function Header() {
   const pathname = usePathname();
-  const links = [
-    ["Home", "/"],
-    ["About", "/about"],
-    ["Our work", "/programs"],
-    ["Get Help", "/get-help"],
-    ["Resources", "/resources"],
-    ["Get involved", "/volunteer"],
-    ["Membership", "/membership"],
-    ["My profile", "/profile"],
-    ["Media room", "/media"],
-    ["Contact", "/contact"],
-  ];
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggle.current?.focus();
+      }
+    }
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [open]);
+
+  const active = (href: string) =>
+    href === "/"
+      ? pathname === "/"
+      : pathname === href || pathname.startsWith(href + "/");
 
   return (
     <>
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <header className="site-header sticky top-0 z-50 border-t-4 border-b border-t-brand-navy border-b-brand-navy/10 bg-brand-paper/95 text-brand-ink backdrop-blur-xl">
-        <div className="mx-auto flex w-full max-w-400 items-center justify-between gap-6 px-6 py-3 max-[1350px]:gap-4 max-md:flex-wrap max-md:gap-x-4 max-md:gap-y-1.5 max-md:px-4 max-md:py-2">
+      <header className="site-header sticky top-0 z-50 border-t-[3px] border-b border-t-brand-navy border-b-brand-line bg-brand-paper/95 text-brand-ink backdrop-blur-xl">
+        <div className="mx-auto flex w-full max-w-360 items-center justify-between gap-3 px-4 py-3 sm:gap-6 sm:px-8 lg:gap-8">
           <Link
             href="/"
-            className="brand-lockup flex h-18 shrink-0 items-center gap-2.5 no-underline max-md:h-14.5"
-            aria-label="People's Voice Human Rights Organization - Home"
+            className="flex shrink-0 items-center gap-2 no-underline sm:gap-2.5"
+            aria-label="People's Voice Human Rights Organization — Home"
+            onClick={() => setOpen(false)}
           >
             <Image
               src="/images/PVHRO-Logo.png"
-              alt="People's Voice Human Rights Organization"
-              width={72}
-              height={72}
+              alt=""
+              width={64}
+              height={64}
               priority
               unoptimized
-              className="h-18 w-auto object-contain max-md:h-14.5"
+              className="h-12 w-auto object-contain sm:h-16"
             />
-            <span className="brand-name text-sm leading-[1.2] font-extrabold tracking-[-0.03em] whitespace-nowrap max-[1350px]:hidden max-md:block max-md:text-[13px] max-[380px]:text-[11px]">
+            <span className="text-xs leading-tight font-extrabold tracking-[-0.025em] whitespace-nowrap sm:text-sm">
               PEOPLE&apos;S VOICE
-              <small className="mt-1.25 block text-[7px] font-semibold tracking-[0.09em] max-[380px]:text-[6px]">
+              <small className="mt-1.5 block text-[6px] font-semibold tracking-[0.08em] sm:text-[7px]">
                 HUMAN RIGHTS ORGANIZATION
               </small>
             </span>
           </Link>
+
           <nav
             aria-label="Main navigation"
-            className="flex min-w-0 items-center gap-1 overflow-x-auto overscroll-x-contain max-md:order-3 max-md:w-full max-md:justify-start max-md:border-t max-md:border-brand-line max-md:pt-1.5"
+            className="hidden items-center gap-1 lg:flex"
           >
-            {links.map(([label, href]) => {
-              const isActive =
-                href === "/"
-                  ? pathname === "/"
-                  : pathname === href || pathname.startsWith(href + "/");
+            {links.map(([label, href]) => (
+              <Link
+                key={href}
+                href={href}
+                aria-current={active(href) ? "page" : undefined}
+                className={`rounded-lg px-3 py-2.5 text-[13px] font-medium no-underline transition-colors ${active(href) ? "bg-brand-light text-brand-navy" : "text-brand-muted hover:bg-brand-light/60 hover:text-brand-ink"}`}
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
 
-              return (
+          <div className="flex shrink-0 items-center gap-1 sm:gap-3">
+            <Link
+              href="/login"
+              aria-current={pathname === "/login" ? "page" : undefined}
+              onClick={() => setOpen(false)}
+              className="rounded-lg px-2.5 py-2.5 text-[13px] font-semibold text-brand-ink no-underline transition-colors hover:bg-brand-light sm:px-3"
+            >
+              Login
+            </Link>
+            <Link
+              href="/#donate"
+              className="hidden items-center gap-3 rounded-lg bg-brand-action px-5 py-3 text-[13px] font-semibold text-white no-underline transition-colors hover:bg-brand-ink sm:inline-flex"
+            >
+              Donate <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+            <button
+              ref={toggle}
+              type="button"
+              aria-label={
+                open ? "Close navigation menu" : "Open navigation menu"
+              }
+              aria-expanded={open}
+              aria-controls="mobile-navigation"
+              onClick={() => setOpen((value) => !value)}
+              className="grid size-10 place-items-center rounded-lg border border-brand-line bg-transparent text-brand-ink transition-colors hover:bg-brand-light lg:hidden"
+            >
+              {open ? (
+                <X size={21} aria-hidden="true" />
+              ) : (
+                <Menu size={21} aria-hidden="true" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        {open && (
+          <nav
+            id="mobile-navigation"
+            aria-label="Mobile navigation"
+            className="border-t border-brand-line bg-brand-paper px-5 pt-3 pb-5 shadow-[0_16px_24px_#1b28500a] sm:px-8 lg:hidden"
+          >
+            <div className="grid gap-1">
+              {links.map(([label, href]) => (
                 <Link
-                  aria-current={isActive ? "page" : undefined}
-                  className={`shrink-0 rounded-md px-3 py-2.5 text-xs font-semibold no-underline transition-colors max-[1350px]:px-2.5 max-[1050px]:px-[9px] max-[1050px]:text-[11px] max-md:px-2.75 max-md:py-2 ${
-                    isActive
-                      ? "bg-brand-navy text-white shadow-sm"
-                      : "text-brand-ink hover:bg-brand-light"
-                  }`}
                   key={href}
                   href={href}
+                  aria-current={active(href) ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                  className={`flex min-h-12 items-center justify-between rounded-lg px-3 text-sm font-medium no-underline ${active(href) ? "bg-brand-light text-brand-navy" : "text-brand-ink hover:bg-brand-light/60"}`}
                 >
                   {label}
+                  <ArrowUpRight
+                    size={15}
+                    aria-hidden="true"
+                    className="text-brand-muted"
+                  />
                 </Link>
-              );
-            })}
+              ))}
+            </div>
+            <Link
+              href="/#donate"
+              onClick={() => setOpen(false)}
+              className="mt-4 flex min-h-12 items-center justify-center gap-3 rounded-lg bg-brand-action px-5 py-3 text-sm font-semibold text-white no-underline sm:hidden"
+            >
+              Support our work <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
           </nav>
-          <Link
-            className="header-donate inline-flex shrink-0 items-center gap-2 rounded-[7px] bg-brand-action px-5 py-3.25 text-sm font-semibold text-white no-underline transition-colors hover:bg-brand-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-orange max-md:px-3.75 max-md:py-2.5 max-md:text-xs"
-            href="/#donate"
-          >
-            Donate
-            <span aria-hidden="true">↗</span>
-          </Link>
-        </div>
+        )}
       </header>
     </>
   );

@@ -58,7 +58,7 @@ export function AdminRecords({
   );
   return (
     <section className="wrap grid gap-6">
-      <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
+      <p className="section-label block text-sm leading-6 font-medium tracking-normal text-brand-muted">
         Administration
       </p>
       <h1>{title}</h1>

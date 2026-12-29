@@ -3,7 +3,7 @@ export const metadata = { title: "Report a case study" };
 export default function Page() {
   return (
     <section className="wrap grid gap-6">
-      <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
+      <p className="section-label inline-flex w-fit rounded-full border border-brand-line bg-brand-paper/80 px-3 py-1 text-xs leading-5 font-medium tracking-normal text-brand-muted">
         Research, documentation & social justice
       </p>
       <h1>Report a case study</h1>

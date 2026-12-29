@@ -1,8 +1,14 @@
 "use client";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { membershipPlans } from "@pv/shared";
-import { api, checkout, type CheckoutOrder } from "../../lib/payments";
+import {
+  api,
+  ApiError,
+  checkout,
+  type CheckoutOrder,
+} from "../../lib/payments";
 import {
   date,
   money,
@@ -33,6 +39,8 @@ type Member = {
   }[];
 };
 export default function Profile() {
+  const router = useRouter();
+  const [authRequired, setAuthRequired] = useState(false);
   const [member, setMember] = useState<Member | null>(null),
     [loading, setLoading] = useState(true),
     [busy, setBusy] = useState(false),
@@ -44,18 +52,49 @@ export default function Profile() {
   }
   useEffect(() => {
     refresh()
-      .catch(() => {})
+      .catch((error: unknown) => {
+        if (error instanceof ApiError && error.status === 401) {
+          setAuthRequired(true);
+          router.replace("/login");
+        } else {
+          setMessage(
+            "Your profile is temporarily unavailable. Please try again.",
+          );
+        }
+      })
       .finally(() => setLoading(false));
-  }, []);
-  if (loading)
+  }, [router]);
+  if (loading || authRequired)
     return (
       <section className="wrap">
         <p role="status">Loading your membership…</p>
       </section>
     );
+  if (!member) {
+    return (
+      <section className="wrap grid gap-5">
+        <h1>Your profile</h1>
+        <p role="alert" className="text-brand-muted">
+          {message}
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <button
+            type="button"
+            className="btn bg-brand-navy"
+            onClick={() => window.location.reload()}
+          >
+            Try again
+          </button>
+          <Link href="/login" className="amount-choice">
+            Go to Login
+          </Link>
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="wrap grid gap-7">
-      <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
+      <p className="section-label inline-flex w-fit rounded-full border border-brand-line bg-brand-paper/80 px-3 py-1 text-xs leading-5 font-medium tracking-normal text-brand-muted">
         Your place in our community
       </p>
       <h1>Member profile</h1>
@@ -80,54 +119,7 @@ export default function Profile() {
         </Link>
       </nav>
       <p role="status">{message}</p>
-      {!member ? (
-        <form
-          className="panel max-w-lg rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]"
-          onSubmit={async (e) => {
-            e.preventDefault();
-            setBusy(true);
-            setMessage("");
-            try {
-              await api(
-                "/api/members/login",
-                Object.fromEntries(new FormData(e.currentTarget)),
-              );
-              await refresh();
-            } catch (error) {
-              setMessage((error as Error).message);
-            } finally {
-              setBusy(false);
-            }
-          }}
-        >
-          <h3>Welcome back</h3>
-          <label className="field">
-            Email
-            <input name="email" type="email" autoComplete="username" required />
-          </label>
-          <label className="field">
-            Password
-            <input
-              name="password"
-              type="password"
-              autoComplete="current-password"
-              required
-            />
-          </label>
-          <button
-            className="btn rounded-lg bg-brand-action shadow-[0_6px_0_#1b285010] gap-4 hover:not-disabled:bg-brand-ink hover:not-disabled:shadow-[0_10px_24px_#1b285026]"
-            disabled={busy}
-          >
-            {busy ? "Signing in…" : "Sign in"}
-          </button>
-          <p className="mt-4">
-            New here?{" "}
-            <Link className="underline" href="/membership">
-              Become a member
-            </Link>
-          </p>
-        </form>
-      ) : (
+      {member && (
         <>
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
@@ -146,6 +138,8 @@ export default function Profile() {
                   setMember(null);
                   setReceipt(null);
                   setMessage("");
+                  setAuthRequired(true);
+                  router.replace("/login");
                 } catch (e) {
                   setMessage((e as Error).message);
                 }
@@ -268,14 +262,14 @@ export default function Profile() {
             </div>
             <div className="grid gap-4">
               <article className="membership-certificate">
-                <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
+                <p className="section-label block text-sm leading-6 font-medium tracking-normal text-brand-muted">
                   People&apos;s Voice Human Rights Organization
                 </p>
                 <h3 className="mt-5">Certificate of Membership</h3>
                 {member.active ? (
                   <>
                     <p className="mt-5 text-sm">This is to acknowledge</p>
-                    <p className="my-5 wrap-break-word font-serif text-3xl text-brand-navy">
+                    <p className="my-5 wrap-break-word font-serif text-2xl text-brand-navy">
                       {member.details.fullName}
                     </p>
                     <p>as a member of our community through</p>

@@ -6,7 +6,7 @@ export const metadata = { title: "Helpline & redressal guidance" };
 export default function Page() {
   return (
     <article className="wrap grid gap-7">
-      <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
+      <p className="section-label inline-flex w-fit rounded-full border border-brand-line bg-brand-paper/80 px-3 py-1 text-xs leading-5 font-medium tracking-normal text-brand-muted">
         Listen. Guide. Refer.
       </p>
       <h1>Helpline &amp; redressal guidance</h1>
@@ -84,7 +84,7 @@ export default function Page() {
               className="panel p-4 rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]"
               key={step}
             >
-              <span className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
+              <span className="section-label block text-sm leading-6 font-medium tracking-normal text-brand-muted">
                 0{i + 1}
               </span>
               <p>{step}</p>

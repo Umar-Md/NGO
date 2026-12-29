@@ -1,260 +1,358 @@
 import Link from "next/link";
+import { CardIcon } from "../components/CardIcon";
 import { DonationForm } from "../components/DonationForm";
 import { ProgramCards } from "../components/ProgramCards";
 import { HeroSlider } from "../components/HeroSlider";
 import { SectionLinks } from "../components/SectionLinks";
 import { helplines, mission, steps, vision } from "../content/site";
 
+const actions = [
+  ["Get free help", "/contact#guidance", "Confidential guidance and referrals"],
+  ["Know your rights", "/resources", "Clear, practical legal awareness"],
+  ["Volunteer", "/volunteer", "Put your time and skills to work"],
+  ["Partner with us", "/partner", "Build stronger community support"],
+];
+
+const focusAreas = [
+  ["Awareness", "Make rights and protections easier to understand."],
+  ["Access to justice", "Help people navigate lawful support channels."],
+  ["Protection", "Connect vulnerable people with appropriate support."],
+  ["Community welfare", "Support learning, health, and social inclusion."],
+  ["Accountability", "Promote responsible, transparent civic action."],
+];
+
+const organisationLinks: readonly (readonly [string, string])[] = [
+  ["About our organisation", "/about"],
+  ["Helpline & redressal", "/helpline"],
+  ["Member red alert", "/member-alert"],
+  ["Find a representative", "/members"],
+  ["SDG focus", "/sdgs"],
+  ["Leadership & governance", "/team"],
+  ["Activities & campaigns", "/activities"],
+  ["Media room", "/media"],
+  ["Report a case study", "/case-study"],
+];
+
+const eyebrow =
+  "text-[10px] font-bold uppercase tracking-[0.18em] text-[#DE511C]";
+
+const heading =
+  "font-serif text-3xl leading-tight tracking-tight text-[#1B2850] sm:text-4xl";
+
 export default function Home() {
   return (
-    <>
+    <main className="overflow-hidden bg-[#F5F3ED] text-[#20283F]">
+      {/* HERO */}
       <HeroSlider />
-      <div
-        className="values-ribbon flex items-center justify-around gap-7 p-[23px_5%] bg-brand-orange text-white overflow-hidden [&_span]:font-serif [&_span]:text-[clamp(18px,2.25vw,34px)] [&_span]:italic [&_span]:whitespace-nowrap [&_i]:text-[28px] [&_i]:not-italic max-md:justify-center max-md:gap-5 max-md:py-[19px] max-md:[&_span]:text-[clamp(14px,4vw,24px)] max-md:[&_span:nth-of-type(3)]:hidden max-md:[&_i]:hidden max-md:[&_span+i]:block max-md:[&_span+i]:text-[20px] max-md:[&_i:last-child]:hidden max-md:[&_i:nth-of-type(2)]:hidden max-[381px]:gap-3.5 max-[381px]:[&_span]:text-[17px]"
-        aria-label="Our values"
-      >
-        <span>Every voice matters.</span>
-        <i aria-hidden="true">&#10035;</i>
-        <span>Every right counts.</span>
-        <i aria-hidden="true">&#10035;</i>
-        <span>Dignity for all.</span>
-        <i aria-hidden="true">&#10035;</i>
-      </div>
 
-      <section
-        aria-labelledby="home-helplines"
-        className="support-section mx-auto grid max-w-[1280px] gap-4 px-6 py-16 [&_>_div_>_p]:text-brand-muted [&_>_div_>_p]:text-[13px] [&_>_div_>_p]:max-w-105 [&_ul]:gap-0 [&_ul]:border [&_ul]:border-brand-line [&_ul]:rounded-[10px] [&_ul]:overflow-hidden [&_ul]:bg-brand-paper [&_li.panel]:border-0 [&_li.panel]:[border-right:1px_solid_var(--line)] [&_li.panel]:rounded-none [&_li.panel]:bg-transparent [&_li.panel]:p-[23px] [&_li.panel]:shadow-none [&_li:last-child]:[border-right:0] [&_a]:text-brand-navy [&_a]:text-[14px] [&_a]:no-underline [&_a:hover]:text-brand-action [&_a:hover]:underline max-md:py-10.5 max-md:[&_li.panel]:p-4.5 max-md:[&_li.panel]:[border-bottom:1px_solid_var(--line)] max-md:[&_li:last-child]:[border-bottom:0]"
-      >
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="eyebrow text-brand-navy flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
-              Immediate support
-            </p>
-            <h2 id="home-helplines" className="mt-2">
-              Need urgent help?
-            </h2>
-          </div>
-          <p className="max-w-xl">
-            If someone is in immediate danger, contact emergency services
-            directly. PV-HRO is an independent NGO, not an emergency service.
-          </p>
-        </div>
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {helplines.map(([label, number]) => (
-            <li
-              className="panel rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]"
-              key={number}
+      {/* VALUES */}
+      <section aria-label="Our values" className="bg-[#DE511C] text-white">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 overflow-x-auto px-5 py-2.5 md:px-12">
+          {[
+            "Every voice matters.",
+            "Every right counts.",
+            "Dignity for all.",
+          ].map((value, index) => (
+            <div
+              key={value}
+              className="flex shrink-0 items-center gap-3 md:gap-6"
             >
-              <a className="font-semibold" href={`tel:${number}`}>
-                {label}: {number}
-              </a>
-            </li>
+              <span className="whitespace-nowrap font-serif text-sm italic sm:text-base">
+                {value}
+              </span>
+              {index !== 2 && <span className="text-white/60">✳</span>}
+            </div>
           ))}
-        </ul>
+        </div>
       </section>
 
-      <section className="home-editorial mx-auto grid max-w-[1280px] px-6 py-16 md:py-24 pt-4 gap-25 max-md:gap-15">
-        <div className="action-grid grid sm:grid-cols-2 lg:grid-cols-4 gap-0 border border-brand-line rounded-xl overflow-hidden [&_>_a.panel]:border-0 [&_>_a.panel]:[border-right:1px_solid_var(--line)] [&_>_a.panel]:rounded-none [&_>_a.panel]:py-7.5 [&_>_a.panel]:px-6 [&_>_a.panel]:bg-[#eeedf3] [&_>_a.panel:last-child]:border-0 [&_>_a.panel:hover]:bg-brand-navy [&_>_a.panel:hover]:transform-none [&_>_a.panel:hover_:is(h3,p,.eyebrow)]:text-white [&_.eyebrow]:flex [&_.eyebrow]:text-[9px] [&_.eyebrow]:tracking-[0.08em] [&_.eyebrow]:justify-between [&_.eyebrow::before]:hidden [&_h3]:mt-6 [&_h3]:text-[25px] max-md:[&_>_a.panel]:py-6 max-md:[&_>_a.panel]:px-5 max-md:[&_>_a.panel]:[border-bottom:1px_solid_var(--line)] max-md:grid-cols-2 max-md:[&_.eyebrow]:text-[8px] max-md:[&_.panel_p]:text-[12px] max-md:[&_h3]:mt-2 max-md:[&_h3]:text-[24px]">
-          {[
-            [
-              "Get free help",
-              "/get-help",
-              "Confidential guidance and referrals",
-            ],
-            [
-              "Know your rights",
-              "/resources",
-              "Clear, practical legal awareness",
-            ],
-            ["Volunteer", "/volunteer", "Put your time and skills to work"],
-            ["Partner with us", "/partner", "Build stronger community support"],
-          ].map(([label, href, description], index) => (
-            <Link
-              className="panel group grid content-start gap-3 transition rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004] no-underline [transition:transform_0.25s,border-color_0.25s,box-shadow_0.25s] hover:-translate-y-1.25 hover:border-brand-orange hover:shadow-[0_16px_35px_#1b285012]"
-              href={href}
-              key={href}
-            >
-              <span className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
-                0{index + 1} / Take action{" "}
-                <span
-                  className="action-arrow text-[24px] text-brand-action"
-                  aria-hidden="true"
-                >
-                  &#8599;
-                </span>
-              </span>
-              <h3 className="m-0 group-hover:text-brand-navy">{label}</h3>
-              <p className="m-0 text-sm text-brand-muted">{description}</p>
-            </Link>
-          ))}
-        </div>
-
-        <div className="purpose-block grid border-brand-navy/10 sm:p-10 md:grid-cols-2 md:items-center md:p-14 relative isolate overflow-hidden rounded-[14px] border-0 min-h-102.5 bg-brand-ink text-[#e0e5ef] p-16 gap-17.5 before:absolute before:-z-1 before:inset-0 before:[background:linear-gradient(90deg,#1b2850_42%,#1b2850e8),url('/images/hero-community-support.jpg')_center_right/cover] after:content-['✳'] after:absolute after:right-[-18px] after:bottom-[-78px] after:text-[320px] after:leading-none after:text-[#de511c15] after:-z-1 [&_h2]:text-brand-paper [&_h2]:text-[clamp(32px,3.5vw,49px)] [&_.eyebrow]:text-[#ffb99d] [&_.purpose-copy]:text-[#cbd3e5] [&_.purpose-copy]:text-[14px] [&_>_div:last-child]:border-brand-orange [&_>_div:last-child_>_p:nth-child(2)]:text-brand-paper [&_>_div:last-child_>_p:nth-child(2)]:text-[28px] [&_>_div:last-child_>_p:last-child]:text-[#b7c1d9] max-[1051px]:p-10 max-[1051px]:gap-10 max-md:py-8 max-md:px-6.5 max-md:gap-8 max-md:[&_>_div:last-child_>_p:nth-child(2)]:text-[24px]">
+      {/* HELPLINES */}
+      <section
+        aria-labelledby="home-helplines"
+        className="mx-auto max-w-[1440px] px-5 py-9 md:px-12 md:py-12"
+      >
+        <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-10">
           <div>
-            <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
-              Our purpose
-            </p>
-            <h2 className="mt-3">Dignity is where justice begins.</h2>
-            <p className="mt-5 purpose-copy">{mission}</p>
-            <Link
-              className="btn mt-3 w-fit rounded-lg bg-brand-action shadow-[0_6px_0_#1b285010] gap-4 hover:not-disabled:bg-brand-ink hover:not-disabled:shadow-[0_10px_24px_#1b285026]"
-              href="/about"
+            <span className={eyebrow}>Immediate support</span>
+            <h2
+              id="home-helplines"
+              className="mt-2 max-w-md font-serif text-4xl leading-tight text-[#1B2850] sm:text-5xl"
             >
-              Discover PV-HRO
+              Need urgent <span className="italic text-[#DE511C]">help?</span>
+            </h2>
+            <div className="mt-3 h-[2px] w-10 bg-[#DE511C]" />
+            <p className="mt-3 max-w-md text-sm leading-6 text-[#747987]">
+              If someone is in immediate danger, contact emergency services
+              directly. PV-HRO is an independent NGO, not an emergency service.
+            </p>
+          </div>
+
+          <div className="rounded-lg bg-[#1B2850] px-5 py-3 text-white sm:px-6">
+            <div className="grid sm:grid-cols-2">
+              {helplines.map(([label, number], index) => (
+                <div
+                  key={number}
+                  className={`border-white/15 py-3 ${
+                    index % 2 === 0 ? "sm:border-r sm:pr-5" : "sm:pl-5"
+                  } ${
+                    index < helplines.length - 2
+                      ? "border-b"
+                      : "border-b sm:border-b-0"
+                  }`}
+                >
+                  <CardIcon label={label} inverse small />
+                  <p className="mt-1 text-xs text-white/60">{label}</p>
+                  <a
+                    href={`tel:${number}`}
+                    className="mt-1 inline-flex items-center gap-2 text-lg font-semibold text-white transition-colors hover:text-[#FFB99D]"
+                  >
+                    {number}
+                    <span className="text-sm text-[#FFB99D]">↗</span>
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* QUICK ACTIONS */}
+      <section className="bg-[#E9E6DE]">
+        <div className="mx-auto max-w-[1440px] px-5 py-9 md:px-12 md:py-12">
+          <div className="mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+            <div>
+              <span className={eyebrow}>Take action</span>
+              <h2 className={`${heading} mt-2`}>
+                Where would you <span className="italic">like to begin?</span>
+              </h2>
+            </div>
+            <p className="max-w-xs text-xs leading-5 text-[#747987]">
+              Find the support, information or opportunity you are looking for.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            {actions.map(([label, href, description], index) => (
+              <Link
+                key={href}
+                href={href}
+                className="group flex min-h-[115px] items-start justify-between gap-3 rounded-lg border border-[#D7D3CA] bg-[#F5F3ED] p-4 no-underline transition-all duration-200 hover:-translate-y-0.5 hover:border-[#DE511C] hover:bg-white"
+              >
+                <div>
+                  <CardIcon label={label} />
+                  <h3 className="mt-2 font-serif text-lg text-[#1B2850]">
+                    {label}
+                  </h3>
+                  <p className="mt-1 text-xs leading-5 text-[#747987]">
+                    {description}
+                  </p>
+                </div>
+                <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#D7D3CA] text-sm text-[#1B2850] transition-all group-hover:border-[#DE511C] group-hover:bg-[#DE511C] group-hover:text-white">
+                  ↗
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* MISSION AND VISION */}
+      <section className="bg-[#1B2850] text-white">
+        <div className="mx-auto grid max-w-[1440px] md:grid-cols-[1.2fr_0.8fr]">
+          <div className="px-5 py-9 md:px-12 md:py-12">
+            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#FFB99D]">
+              Our purpose
+            </span>
+            <h2 className="mt-2 max-w-xl font-serif text-4xl leading-tight sm:text-5xl">
+              Dignity is where{" "}
+              <span className="italic text-[#FFB99D]">justice begins.</span>
+            </h2>
+            <p className="mt-4 max-w-xl text-sm leading-6 text-white/70">
+              {mission}
+            </p>
+            <Link
+              href="/about"
+              className="mt-5 inline-flex items-center gap-5 border-b border-[#FFB99D] pb-2 text-sm font-semibold text-white no-underline hover:text-[#FFB99D]"
+            >
+              Discover PV-HRO <span>↗</span>
             </Link>
           </div>
-          <div className="border-l-2 border-brand-orange pl-6 sm:pl-8">
-            <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
+
+          <div className="flex flex-col justify-center border-t border-white/15 bg-[#121D3B]/60 px-5 py-8 md:border-l md:border-t-0 md:px-8 md:py-10">
+            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#FFB99D]">
               Our vision
-            </p>
-            <p className="mt-3 font-serif text-2xl leading-snug text-brand-ink">
+            </span>
+            <p className="mt-3 font-serif text-2xl leading-relaxed sm:text-3xl">
               {vision}
             </p>
-            <p className="mt-5 text-sm text-brand-muted">
-              Awareness. Dignity. Empowerment.
-            </p>
+            <div className="mt-5 flex items-center gap-3">
+              <span className="h-[2px] w-8 bg-[#DE511C]" />
+              <span className="text-[10px] uppercase tracking-wider text-white/50">
+                Awareness. Dignity. Empowerment.
+              </span>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div className="grid gap-6">
-          <div className="max-w-2xl">
-            <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
-              Our focus
-            </p>
-            <h2 className="mt-2">Practical support, rooted in human rights.</h2>
+      {/* FOCUS AREAS */}
+      <section className="mx-auto max-w-[1440px] px-5 py-9 md:px-12 md:py-12">
+        <div className="grid gap-6 md:grid-cols-[0.85fr_1.15fr] md:gap-10">
+          <div>
+            <span className={eyebrow}>Our focus</span>
+            <h2 className="mt-2 max-w-md font-serif text-4xl leading-tight text-[#1B2850] sm:text-5xl">
+              Practical support,
+              <span className="block italic">rooted in</span>
+              human rights.
+            </h2>
           </div>
-          <div className="focus-grid grid sm:grid-cols-2 lg:grid-cols-5 gap-0 [border-top:1px_solid_var(--line)] [&_.panel]:bg-transparent [&_.panel]:border-0 [&_.panel]:rounded-none [&_.panel]:shadow-none [&_.panel]:[border-right:1px_solid_var(--line)] [&_.panel]:pt-7.5 [&_.panel:last-child]:[border-right:0] [&_.panel_>_span]:font-sans [&_.panel_>_span]:text-[40px] [&_.panel_>_span]:font-light [&_h3]:text-[19px] max-md:grid-cols-2 max-md:[&_.panel]:[border-bottom:1px_solid_var(--line)] max-md:[&_.panel:last-child]:col-span-full">
-            {[
-              [
-                "Awareness",
-                "Make rights and protections easier to understand.",
-              ],
-              [
-                "Access to justice",
-                "Help people navigate lawful support channels.",
-              ],
-              [
-                "Protection",
-                "Connect vulnerable people with appropriate support.",
-              ],
-              [
-                "Community welfare",
-                "Support learning, health, and social inclusion.",
-              ],
-              [
-                "Accountability",
-                "Promote responsible, transparent civic action.",
-              ],
-            ].map(([title, description], index) => (
+
+          <div className="border-t border-[#DCD8CF]">
+            {focusAreas.map(([title, description], index) => (
               <article
-                className="panel p-5 rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]"
                 key={title}
+                className="grid grid-cols-[32px_1fr] gap-3 border-b border-[#DCD8CF] py-3"
               >
-                <span className="font-serif text-3xl text-brand-orange">
-                  0{index + 1}
-                </span>
-                <h3 className="mt-4">{title}</h3>
-                <p className="text-sm text-brand-muted">{description}</p>
+                <CardIcon label={title} small />
+                <div>
+                  <h3 className="font-serif text-lg text-[#1B2850]">{title}</h3>
+                  <p className="mt-1 text-xs leading-5 text-[#747987]">
+                    {description}
+                  </p>
+                </div>
               </article>
             ))}
           </div>
         </div>
+      </section>
 
-        <div className="grid gap-6">
-          <div className="flex flex-wrap items-end justify-between gap-4">
+      {/* OBJECTIVES */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-[1440px] px-5 py-9 md:px-12 md:py-12">
+          <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
-              <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
-                Our work
-              </p>
-              <h2 className="mt-2">Ten objectives. One shared purpose.</h2>
+              <span className={eyebrow}>Our work</span>
+              <h2 className={`${heading} mt-2`}>
+                Ten objectives.
+                <span className="block italic">One shared purpose.</span>
+              </h2>
             </div>
-            <Link className="font-semibold text-brand-navy" href="/programs">
-              Explore all objectives →
+            <Link
+              href="/programs"
+              className="inline-flex items-center gap-4 border-b border-[#DE511C] pb-2 text-sm font-semibold text-[#1B2850] no-underline hover:text-[#DE511C]"
+            >
+              Explore all objectives <span>↗</span>
             </Link>
           </div>
           <ProgramCards limit={6} />
         </div>
       </section>
+
+      {/* ORGANISATION */}
       <section
         id="organisation-guide"
-        className="organisation-section wrap grid gap-6 [border-top:1px_solid_var(--line)] pt-16 pb-20 [&_>_p:not(.eyebrow)]:max-w-155 [&_>_p:not(.eyebrow)]:text-brand-muted [&_a.panel]:bg-[#f0eef2] [&_a.panel]:rounded-lg [&_a.panel]:p-5.5 max-md:py-12"
         aria-labelledby="organisation-guide-heading"
+        className="bg-[#E9E6DE]"
       >
-        <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
-          Explore People's Voice
-        </p>
-        <h2 id="organisation-guide-heading">
-          Understand our work. Find your next step.
-        </h2>
-        <p>
-          Explore our mission, guidance services, membership, development
-          framework and published organisational information.
-        </p>
-        <SectionLinks
-          links={[
-            ["About our organisation", "/about"],
-            ["Helpline & redressal", "/helpline"],
-            ["Member red alert", "/member-alert"],
-            ["Find a representative", "/members"],
-            ["SDG focus", "/sdgs"],
-            ["Leadership & governance", "/team"],
-            ["Activities & campaigns", "/activities"],
-            ["Media room", "/media"],
-            ["Report a case study", "/case-study"],
-          ]}
-        />
+        <div className="mx-auto max-w-[1440px] px-5 py-9 md:px-12 md:py-12">
+          <div className="grid gap-6 md:grid-cols-[0.8fr_1.2fr] md:gap-10">
+            <div>
+              <span className={eyebrow}>Explore People's Voice</span>
+              <h2
+                id="organisation-guide-heading"
+                className="mt-2 font-serif text-4xl leading-tight text-[#1B2850] sm:text-5xl"
+              >
+                Understand our work.
+                <span className="block italic">Find your next step.</span>
+              </h2>
+              <p className="mt-3 max-w-md text-sm leading-6 text-[#747987]">
+                Explore our mission, guidance services, membership, development
+                framework and published organisational information.
+              </p>
+            </div>
+            <div className="flex min-w-0 items-center">
+              <SectionLinks links={organisationLinks} />
+            </div>
+          </div>
+        </div>
       </section>
+
+      {/* DONATION */}
       <section
         id="donate"
-        className="donate-section wrap grid gap-7 relative isolate max-w-none px-[max(24px,calc((100vw-1232px)/2))] bg-[#edeef5] [border-top:1px_solid_var(--line)] before:absolute before:-z-1 before:inset-0 before:[background:radial-gradient(ellipse_at_100%_0,#de511c16,transparent_55%)] before:pointer-events-none [&_>_h2]:text-[clamp(44px,6vw,76px)] [&_>_h2]:max-w-175 [&_>_p:not(.eyebrow)]:max-w-150 [&_form]:shadow-[0_20px_60px_#1b28500b] max-md:py-12"
         aria-labelledby="donate-heading"
+        className="scroll-mt-24 bg-[#F5F3ED] py-8 md:scroll-mt-28 md:py-10"
       >
-        <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
-          Be part of the change
-        </p>
-        <h2 id="donate-heading">Give hope a voice.</h2>
-        <p>
-          Contribute here, or{" "}
-          <Link className="underline" href="/membership">
-            become a member
-          </Link>{" "}
-          and serve your community.
-        </p>
-        <DonationForm />
-      </section>
-      <section className="process-section text-[#f6f7fb] relative overflow-hidden bg-brand-navy before:absolute before:w-137.5 before:h-137.5 before:border before:border-[#ffffff15] before:rounded-full before:top-[-340px] before:right-[-100px] before:pointer-events-none before:shadow-[0_0_0_70px_#ffffff03,0_0_0_140px_#ffffff03] [&_ol]:gap-0 [&_ol_li]:border-0 [&_ol_li]:[border-left:1px_solid_#ffffff35] [&_ol_li]:rounded-none [&_ol_li]:bg-transparent [&_ol_b]:text-[#ffb99d] [&_ol_b]:font-sans [&_ol_b]:font-light [&_ol_b]:text-[38px] [&_a]:rounded-[7px] max-md:[&_ol]:grid-cols-2 max-md:[&_ol]:gap-y-5">
-        <div className="mx-auto grid max-w-[1280px] gap-8 px-6 py-16 md:py-20">
-          <div className="max-w-2xl">
-            <p className="eyebrow text-[#ffb99d] flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
-              A clear, careful process
+        <div className="mx-auto grid max-w-[1440px] gap-6 px-5 md:gap-8 md:px-12">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className={eyebrow}>Be part of the change</span>
+              <h2
+                id="donate-heading"
+                className="mt-2 font-serif text-3xl leading-tight text-[#1B2850] sm:text-4xl"
+              >
+                Give hope{" "}
+                <span className="italic text-[#DE511C]">a voice.</span>
+              </h2>
+            </div>
+            <p className="max-w-sm text-xs leading-5 text-[#747987]">
+              Support our work, or{" "}
+              <Link
+                href="/register"
+                className="font-semibold text-[#DE511C] underline underline-offset-4"
+              >
+                become a member
+              </Link>{" "}
+              and serve your community.
             </p>
-            <h2 className="mt-2 text-white">How we help</h2>
-            <p className="text-white/75">
+          </div>
+
+          <DonationForm landscape />
+        </div>
+      </section>
+
+      {/* PROCESS */}
+      <section className="bg-[#121D3B] text-white">
+        <div className="mx-auto max-w-[1440px] px-5 py-9 md:px-12 md:py-12">
+          <div className="mb-6 max-w-xl">
+            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#FFB99D]">
+              A clear, careful process
+            </span>
+            <h2 className="mt-2 font-serif text-4xl sm:text-5xl">
+              How we <span className="italic text-[#FFB99D]">help.</span>
+            </h2>
+            <p className="mt-2 max-w-lg text-sm leading-6 text-white/60">
               Every request is handled with care, from first contact to
               follow-up.
             </p>
           </div>
-          <ol className="grid gap-3 sm:grid-cols-4 lg:grid-cols-7">
-            {steps.map((s, i) => (
+
+          <ol className="grid border-t border-white/20 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map((step, index) => (
               <li
-                className="rounded-2xl border border-white/20 bg-white/6 p-5"
-                key={s}
+                key={step}
+                className="border-b border-white/20 px-4 py-4 transition-colors hover:bg-white/[0.035] sm:border-r sm:px-5 lg:border-b-0"
               >
-                <b className="font-serif text-3xl font-normal text-[#ffb99d]">
-                  {String(i + 1).padStart(2, "0")}
-                </b>
-                <p className="mt-4 text-sm font-semibold text-white">{s}</p>
+                <CardIcon label={step} inverse small />
+                <span className="font-mono text-2xl text-[#FFB99D]">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <p className="mt-3 max-w-[200px] text-sm font-semibold leading-6 text-white/80">
+                  {step}
+                </p>
+                <div className="mt-3 h-px w-7 bg-[#DE511C]" />
               </li>
             ))}
           </ol>
+
           <Link
-            className="inline-flex min-h-12 w-fit items-center rounded-full bg-[#f6f7fb] px-6 py-3 font-semibold text-brand-navy no-underline transition hover:bg-[#ffb99d]"
             href="/volunteer"
+            className="mt-6 inline-flex items-center gap-5 rounded-sm border border-white/30 px-5 py-2.5 text-sm font-semibold text-white no-underline transition-colors hover:border-[#DE511C] hover:bg-[#DE511C]"
           >
-            Serve your community →
+            Serve your community <span>↗</span>
           </Link>
         </div>
       </section>
-    </>
+    </main>
   );
 }

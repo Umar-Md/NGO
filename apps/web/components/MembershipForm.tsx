@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { CardIcon } from "./CardIcon";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { membershipPlans } from "@pv/shared";
@@ -34,7 +35,10 @@ export function MembershipForm() {
                 onChange={() => setPlan(key)}
               />
               <span>
-                <span className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
+                <span className="mb-3 inline-flex">
+                  <CardIcon label={key === "DISTRICT" ? "District" : "State"} />
+                </span>
+                <span className="section-label block text-sm leading-6 font-medium tracking-normal text-brand-muted">
                   {key === "DISTRICT"
                     ? "Rooted in your community"
                     : "A wider circle of impact"}
@@ -42,7 +46,7 @@ export function MembershipForm() {
                 <strong className="mt-2 block text-xl">
                   {membershipPlans[key].name}
                 </strong>
-                <span className="my-3 block font-serif text-3xl">
+                <span className="my-3 block font-serif text-2xl">
                   {money(membershipPlans[key].amount)}
                 </span>
                 <span className="text-sm">
@@ -61,8 +65,8 @@ export function MembershipForm() {
           Your digital card is created on registration. Complete your membership
           contribution to activate membership and unlock your certificate.
         </p>
-        <Link className="underline" href="/profile">
-          Already registered? Sign in to your profile
+        <Link className="underline" href="/login">
+          Already registered? Login
         </Link>
       </div>
       <form

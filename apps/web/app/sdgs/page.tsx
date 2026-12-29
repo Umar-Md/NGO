@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { CardIcon } from "../../components/CardIcon";
 import { sdgGoals } from "../../content/organization";
 export const metadata = { title: "Sustainable Development Goals" };
 export default function Page() {
   return (
     <article className="wrap grid gap-7">
-      <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
+      <p className="section-label inline-flex w-fit rounded-full border border-brand-line bg-brand-paper/80 px-3 py-1 text-xs leading-5 font-medium tracking-normal text-brand-muted">
         Social development & shared responsibility
       </p>
       <h1>
@@ -31,9 +32,10 @@ export default function Page() {
             key={name}
             className="panel grid gap-3 rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]"
           >
-            <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
+            <p className="section-label block text-sm leading-6 font-medium tracking-normal text-brand-muted">
               Goal {index + 1}
             </p>
+            <CardIcon label={name} />
             <h3>{name}</h3>
             <p>{focus}</p>
             <a

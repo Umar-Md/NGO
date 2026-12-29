@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { api, checkout, type CheckoutOrder } from "../lib/payments";
 import { type ReceiptData } from "../lib/documents";
 import { Receipt } from "./Receipt";
-export function DonationForm() {
+export function DonationForm({ landscape = false }: { landscape?: boolean }) {
   const [amount, setAmount] = useState("1000"),
     [busy, setBusy] = useState(false),
     [message, setMessage] = useState("");
@@ -37,9 +37,15 @@ export function DonationForm() {
     return true;
   }
   return (
-    <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr]">
+    <div
+      className={
+        landscape
+          ? "donation-landscape grid gap-5"
+          : "grid gap-8 lg:grid-cols-[1.15fr_0.85fr]"
+      }
+    >
       <form
-        className="panel rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]"
+        className={`panel min-w-0 rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004] ${landscape ? "grid gap-6 [&_.field]:my-0 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-8" : ""}`}
         onSubmit={async (event) => {
           event.preventDefault();
           if (order && !receipt) {
@@ -90,119 +96,132 @@ export function DonationForm() {
           }
         }}
       >
-        <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
-          Give with purpose
-        </p>
-        <h3 className="mt-2">Your kindness. A stronger community.</h3>
-        <p className="mt-3 text-sm">
-          No account needed. Already signed in? Your donation will also appear
-          in your member profile.
-        </p>
-        <fieldset className="mt-5">
-          <legend className="font-semibold">Choose your contribution</legend>
-          <div className="my-3 flex flex-wrap gap-2">
-            {[500, 1000, 2000, 5000].map((v) => (
-              <button
-                type="button"
-                key={v}
-                aria-pressed={amount === String(v)}
-                className={`amount-choice ${amount === String(v) ? "selected" : ""} rounded-[7px] [&.selected]:bg-brand-navy [&.selected]:border-brand-navy`}
-                onClick={() => setAmount(String(v))}
-              >
-                ₹{v.toLocaleString("en-IN")}
-              </button>
-            ))}
+        <div
+          className={
+            landscape ? "min-w-0 lg:border-r lg:border-brand-line lg:pr-8" : ""
+          }
+        >
+          <p className="section-label block text-sm leading-6 font-medium tracking-normal text-brand-muted">
+            Give with purpose
+          </p>
+          <h3 className="mt-2">Your kindness. A stronger community.</h3>
+          <p className="mt-3 text-sm">
+            No account needed. Already signed in? Your donation will also appear
+            in your member profile.
+          </p>
+          <fieldset className="mt-5">
+            <legend className="font-semibold">Choose your contribution</legend>
+            <div className="my-3 flex flex-wrap gap-2">
+              {[500, 1000, 2000, 5000].map((v) => (
+                <button
+                  type="button"
+                  key={v}
+                  aria-pressed={amount === String(v)}
+                  className={`amount-choice ${amount === String(v) ? "selected" : ""} rounded-[7px] [&.selected]:bg-brand-navy [&.selected]:border-brand-navy`}
+                  onClick={() => setAmount(String(v))}
+                >
+                  ₹{v.toLocaleString("en-IN")}
+                </button>
+              ))}
+            </div>
+            <label className="field">
+              Amount (₹)
+              <input
+                type="number"
+                value={amount}
+                onChange={(e) => setAmount(e.target.value)}
+                min="1"
+                max="100000"
+                step="0.01"
+                required
+              />
+            </label>
+          </fieldset>
+        </div>
+        <div className={landscape ? "grid min-w-0 content-start gap-4" : ""}>
+          <div
+            className={`grid gap-x-5 sm:grid-cols-2 ${landscape ? "gap-y-4" : ""}`}
+          >
+            <label className="field">
+              Full name
+              <input
+                name="fullName"
+                autoComplete="name"
+                minLength={2}
+                maxLength={100}
+                required
+              />
+            </label>
+            <label className="field">
+              Mobile number
+              <input
+                name="phone"
+                type="tel"
+                autoComplete="tel-national"
+                inputMode="numeric"
+                pattern="[6-9][0-9]{9}"
+                title="10-digit Indian mobile number"
+                maxLength={10}
+                required
+              />
+            </label>
+            <label className="field">
+              Email address
+              <input
+                name="email"
+                type="email"
+                autoComplete="email"
+                maxLength={254}
+                required
+              />
+            </label>
+            <label className="field">
+              Occupation / work
+              <input
+                name="occupation"
+                autoComplete="organization-title"
+                minLength={2}
+                maxLength={120}
+                required
+              />
+            </label>
           </div>
           <label className="field">
-            Amount (₹)
-            <input
-              type="number"
-              value={amount}
-              onChange={(e) => setAmount(e.target.value)}
-              min="1"
-              max="100000"
-              step="0.01"
-              required
+            A message from you (optional)
+            <textarea
+              name="message"
+              className={landscape ? "min-h-24" : ""}
+              placeholder="Tell us what inspires your contribution…"
+              maxLength={600}
             />
           </label>
-        </fieldset>
-        <div className="grid gap-x-5 sm:grid-cols-2">
-          <label className="field">
-            Full name
-            <input
-              name="fullName"
-              autoComplete="name"
-              minLength={2}
-              maxLength={100}
-              required
-            />
+          <label className="flex items-start gap-3 text-sm">
+            <input type="checkbox" name="consent" required className="mt-1" />
+            <span>
+              I agree to the{" "}
+              <a href="/privacy" className="underline">
+                privacy policy
+              </a>{" "}
+              and consent to my details being used to process this contribution
+              and receipt.
+            </span>
           </label>
-          <label className="field">
-            Mobile number
-            <input
-              name="phone"
-              type="tel"
-              autoComplete="tel-national"
-              inputMode="numeric"
-              pattern="[6-9][0-9]{9}"
-              title="10-digit Indian mobile number"
-              maxLength={10}
-              required
-            />
-          </label>
-          <label className="field">
-            Email address
-            <input
-              name="email"
-              type="email"
-              autoComplete="email"
-              maxLength={254}
-              required
-            />
-          </label>
-          <label className="field">
-            Occupation / work
-            <input
-              name="occupation"
-              autoComplete="organization-title"
-              minLength={2}
-              maxLength={120}
-              required
-            />
-          </label>
+          <button
+            className={`btn w-full rounded-lg bg-brand-action shadow-[0_6px_0_#1b285010] gap-4 hover:not-disabled:bg-brand-ink hover:not-disabled:shadow-[0_10px_24px_#1b285026] ${landscape ? "sm:ml-auto sm:w-auto sm:min-w-64" : "mt-5"}`}
+            disabled={busy || enabled !== true}
+          >
+            {busy
+              ? "Processing…"
+              : enabled === false
+                ? "Online donations opening soon"
+                : "Donate with Razorpay"}
+          </button>
+          <p
+            className={`text-xs text-brand-muted ${landscape ? "sm:text-right" : "mt-3 text-center"}`}
+          >
+            Secure checkout · INR · Receipt after payment confirmation
+          </p>
         </div>
-        <label className="field">
-          A message from you (optional)
-          <textarea
-            name="message"
-            placeholder="Tell us what inspires your contribution…"
-            maxLength={600}
-          />
-        </label>
-        <label className="flex items-start gap-3 text-sm">
-          <input type="checkbox" name="consent" required className="mt-1" />
-          <span>
-            I agree to the{" "}
-            <a href="/privacy" className="underline">
-              privacy policy
-            </a>{" "}
-            and consent to my details being used to process this contribution
-            and receipt.
-          </span>
-        </label>
-        <button
-          className="btn mt-5 w-full rounded-lg bg-brand-action shadow-[0_6px_0_#1b285010] gap-4 hover:not-disabled:bg-brand-ink hover:not-disabled:shadow-[0_10px_24px_#1b285026]"
-          disabled={busy || enabled !== true}
-        >
-          {busy
-            ? "Processing…"
-            : enabled === false
-              ? "Online donations opening soon"
-              : "Donate with Razorpay"}
-        </button>
-        <p className="mt-3 text-center text-xs text-brand-muted">
-          Secure checkout · INR · Receipt after payment confirmation
-        </p>
       </form>
       <div className="grid content-start gap-5" aria-live="polite">
         {message && (
@@ -280,22 +299,34 @@ export function DonationForm() {
         {receipt ? (
           <Receipt key={receipt.id} receipt={receipt} />
         ) : (
-          <div className="donation-note panel rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004]">
-            <p className="eyebrow flex items-center gap-2.5 tracking-[0.15em] before:w-5 before:h-0.5 before:shrink-0 before:bg-brand-orange">
-              A little goes a long way
-            </p>
-            <h3 className="mt-4">
-              Stand beside a voice that needs to be heard.
-            </h3>
-            <p className="mt-4">
-              Your voluntary contribution supports awareness, dignity and
-              community empowerment.
-            </p>
-            <div className="my-6 h-px bg-brand-orange" />
-            <p className="text-sm">
-              Once your payment is confirmed, watch your receipt print here.
-              Download it or save a PDF for your records.
-            </p>
+          <div
+            className={`donation-note panel rounded-xl border-brand-line shadow-[0_6px_20px_#1b285004] ${landscape ? "grid items-center gap-4 md:grid-cols-[0.85fr_1.15fr] md:gap-8" : ""}`}
+          >
+            <div>
+              <p className="section-label block text-sm leading-6 font-medium tracking-normal text-brand-muted">
+                A little goes a long way
+              </p>
+              <h3 className="mt-4">
+                Stand beside a voice that needs to be heard.
+              </h3>
+            </div>
+            <div>
+              <p className={landscape ? "text-sm" : "mt-4"}>
+                Your voluntary contribution supports awareness, dignity and
+                community empowerment.
+              </p>
+              <div
+                className={landscape ? "hidden" : "my-6 h-px bg-brand-orange"}
+              />
+              <p
+                className={
+                  landscape ? "mt-3 text-xs text-brand-muted" : "text-sm"
+                }
+              >
+                Once your payment is confirmed, watch your receipt print here.
+                Download it or save a PDF for your records.
+              </p>
+            </div>
           </div>
         )}
       </div>

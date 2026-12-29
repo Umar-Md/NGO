@@ -23,13 +23,13 @@ export function MemberAlert() {
         </p>
         <Link
           className="btn w-fit rounded-lg bg-brand-action shadow-[0_6px_0_#1b285010] gap-4 hover:not-disabled:bg-brand-ink hover:not-disabled:shadow-[0_10px_24px_#1b285026]"
-          href="/profile"
+          href="/login"
         >
           Sign in to your profile
         </Link>
         <p>
           You can also{" "}
-          <Link className="underline" href="/get-help">
+          <Link className="underline" href="/contact#guidance">
             request guidance without a member account
           </Link>
           .
